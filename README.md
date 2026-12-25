@@ -46,6 +46,6 @@ Every algorithm is checked on a simulated cube before the PDFs are written. 產�
 
 ## Credits 出處
 
-The algorithm choices, Chinese chants, case names and memory tips come mostly from our cube teacher's [public Notion lessons](https://star-prune-bc5.notion.site/2-OLL-PLL-2-OP-2O2P-90bea7eb4f3c4b7294e134fc82f4d6fc). Layout, pictures and code were made for home practice.
+A summary of the CFOP method.
 
-公式選擇、中文口訣、名稱和記憶方式，主要整理自魔術方塊老師[公開的 Notion 教材](https://star-prune-bc5.notion.site/2-OLL-PLL-2-OP-2O2P-90bea7eb4f3c4b7294e134fc82f4d6fc)。版面、圖和程式是為了在家練習製作的。
+CFOP 的整理。
