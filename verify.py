@@ -2,7 +2,7 @@
 import sys
 
 from cube import FACES, NAME, case, inverse, moved, recolor, run, solved, tokens, u_turns
-from data import CROSS, F2L, NICK, OLL, PLL, TWO_LOOK
+from data import CROSS, F2L, NICK, OLL, PLL, TWO_LOOK, V_OLL, V_PLL
 
 LL = {(x, 1, z) for x in (-1, 0, 1) for z in (-1, 0, 1)}
 SLOT = {(1, -1, 1), (1, 0, 1)}
@@ -149,6 +149,19 @@ def pll_same(a, b):
 
 def f2l_key(s):
     return tuple(sorted((k, v) for k, v in s.items() if v[1] in SLOT))
+
+
+def check_video():
+    """影片公式：和第一階段同一編號的要是同一個情況，而且不動到下面兩層。"""
+    ref, bad = {c[0]: c[3] for c in TWO_LOOK}, []
+    for n, a in V_OLL:
+        s = run(solved(), a)
+        if any(c != solved()[k] for k, c in s.items() if k[0][1] < 1):
+            bad.append(f"影片 {n} 動到下面兩層")
+        if oll_key(case(ref[n])) not in {oll_key(r) for r in rots(case(a))}:
+            bad.append(f"影片 {n} 和第一階段不是同一個情況")
+    t = {n: a for n, _, _, a, _, _ in PLL}["T"]
+    return bad + [f"影片 {c[0]} 不是 T Perm" for c in V_PLL if not pll_same(case(c[3]), case(t))]
 
 
 def check():

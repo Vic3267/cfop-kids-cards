@@ -1,21 +1,34 @@
 # CFOP Kids Cards 魔術方塊公式卡
 
-Printable CFOP cards and worksheets for kids (about grade 3). English on the front, Chinese on the back.
+Printable CFOP desk mats, worksheets and cards for kids (grades 1 to 3), in English and Traditional Chinese.
 
-給小學三年級左右小朋友的 CFOP 教材：A4 講義，加上可以裁切、打洞、串鐵環的雙面公式卡。正面英文，背面中文口訣。
+給國小一到三年級小朋友的 CFOP 教材：A3 桌墊、A4 講義，加上可以裁切、打洞、串鐵環的雙面公式卡。
+
+![A3 desk mat preview 桌墊預覽](preview-a3.png)
 
 ![Cards preview 卡片預覽](preview.png)
 
 ## Files 檔案
 
-| Stage 階段 | Cards 公式卡 | Worksheet 講義 |
-|:--|:--|:--|
-| 1. Two-look OLL and PLL 兩段式 | [40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | [PDF](第一階段_講義_兩段式OLL與PLL.pdf) |
-| 2. Full CFOP 完整版 | [140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) | [PDF](第二階段_講義_完整CFOP.pdf) |
-
 Start with stage 1. 先學第一階段就好。
 
+| | What it is for 用途 | Stage 1 第一階段：two-look OLL and PLL 兩段式 | Stage 2 第二階段：full CFOP 完整版 |
+|:--|:--|:--|:--|
+| **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [English + Chinese 中英文](第一階段_A3桌墊.pdf)<br>[Zhuyin 注音版](第一階段_A3桌墊_注音版.pdf) | |
+| **A4 worksheet 講義** | Learn step by step. 一步一步學 | [English + Chinese 中英文](第一階段_講義_兩段式OLL與PLL.pdf)<br>[Zhuyin 注音版](第一階段_講義_注音版.pdf) | [English + Chinese 中英文](第二階段_講義_完整CFOP.pdf) |
+| **Cards 公式卡** | Cut, punch and put on a ring. 裁切、打洞、串鐵環 | [40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | [140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) |
+
+The desk mat has stage 1 on the front. The back has the cross, basic F2L and other ways to do some stage 1 formulas.
+
+桌墊正面是第一階段全部公式；背面是十字、前兩層基本型，以及幾條公式的另一種轉法。
+
 ## How to print 怎麼印
+
+**Desk mat 桌墊**: A3 landscape, two-sided, one sheet. A3 橫式、雙面，一張紙。
+
+**Worksheets 講義**: A4 portrait. A4 直式。
+
+**Cards 公式卡**:
 
 1. A4 paper, **actual size (100%)**, two-sided, **flip on long edge**. A4、實際大小 100%、雙面、長邊翻頁。
 2. Print pages 1–2 first. Hold the sheet up to the light: the small crosses in the four corners should line up. 先印第 1–2 頁，對著光看，四個角落的小十字要疊在一起。
@@ -40,6 +53,8 @@ Python 3 and Microsoft Edge on Windows. No extra packages. 需要 Windows、Pyth
 
 ```
 python build.py
+python a3.py
+python zy.py
 ```
 
 Every algorithm is checked on a simulated cube before the PDFs are written. 產檔前會先用程式模擬方塊，驗算每一條公式。
@@ -54,3 +69,5 @@ Algorithms were checked against these public sites. 公式用這些公開網站�
 
 - J Perm: [OLL](https://jperm.net/algs/oll), [PLL](https://jperm.net/algs/pll), [F2L](https://jperm.net/algs/f2l)
 - SpeedCubeDB: [F2L](https://speedcubedb.com/a/3x3/F2L)
+
+Most formulas on the back of the desk mat come from this video. 桌墊背面大部分的公式來自這部影片：[魔術方塊大小事 (YouTube)](https://youtu.be/G-_XKhwRukw)

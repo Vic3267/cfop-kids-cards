@@ -10,13 +10,14 @@ from pathlib import Path
 import verify
 from cube import FACES, case, moved, run, solved, tokens
 from data import (CORNER, CROSS, EDGE, F2L, F2L_GROUP, KIND, NICK, OLL, OLL_MEMO, PCORNER, PEDGE, PLL, SHAPE_EN)
+from data import V_DRILL, V_F2L, V_OLL, V_PLL
 
 HERE = Path(__file__).parent
 EDGE_EXE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 HEX = {"U": "#FFD91A", "D": "#FFFFFF", "F": "#1F6FE0", "B": "#1FA84A", "R": "#E5322D", "L": "#FF8A1F"}
 GREY = "#C9CDD3"
 INK = "#1B2333"
-SRC = "F2L, OLL and PLL moves: from our cube teacher's Notion lessons."
+SRC = "github.com/Vic3267/cfop-kids-cards"
 PRO_MOVES = [("D", "Bottom to the right", "底層往右"), ("D'", "Bottom to the left", "底層往左"), 
              ("S", "Middle turns like F", "中層跟 F 同方向"), ("x", "Whole cube up", "整顆往上翻"), ("x'", "Whole cube down", "整顆往下翻"),
              ("y", "Whole cube to the left", "整顆往左轉"), ("y'", "Whole cube to the right", "整顆往右轉"),
@@ -245,7 +246,8 @@ def group(alg):
 
 
 # 老師的唸法和公式切法不同的，中文口訣照老師；轉出來的結果必須和公式一樣（產檔前會檢查）。
-CHANT = {"M2 U' M2 U' M' U2 M2 U2 M'": "(M2 U') (M2 U') (M' U2' M') (M' U2' M')",
+CHANT = {"R U2 R' U' R U R' U' R U' R'": "(R U2' R' U') (R U R' U') (R U' R')",
+         "M2 U' M2 U' M' U2 M2 U2 M'": "(M2 U') (M2 U') (M' U2' M') (M' U2' M')",
          "L' U' L U' L' U2 L": "(L' U' L U' L' U2' L)",
          "R' U' R U' R' U2 R R U R' U R U2 R'": "(R' U' R U' R' U2' R) (R U R' U R U2 R')",
          "R U2 R2 U' R2 U' R2 U2 R": "(R U2') (R2 U') (R2 U') (R2 U') (U' R)",
@@ -364,7 +366,9 @@ const bad=[];document.querySelectorAll('.page').forEach((p,i)=>{const P=p.getBou
    if(r.left<C.left+pad||r.right>C.right-pad||r.bottom>C.bottom-pad)bad.push('p'+(i+1)+':'+c.innerText.slice(0,18).replace(/\\s+/g,' '))});
    const hit=(a,b,g)=>a.left<b.right+g&&a.right>b.left-g&&a.top<b.bottom+g&&a.bottom>b.top-g,H=c.querySelector('.hole').getBoundingClientRect();c.querySelectorAll('.bar,.kind,.g,.hint,.list,.cells,.mv p,.mv b,.lines p,svg:not(.hole)').forEach(e=>{const r=e.getBoundingClientRect();if(r.height&&hit(r,H,pad*.9))bad.push('p'+(i+1)+' hole:'+c.innerText.slice(0,18));});const bs=[...c.querySelectorAll('.bar>span')].map(e=>e.getBoundingClientRect());if(bs[0].right+4>bs[1].left)bad.push('p'+(i+1)+' bar:'+c.innerText.slice(0,18));if(!c.querySelector('.body svg'))bad.push('p'+(i+1)+' nopic:'+c.innerText.slice(0,18));const pc=c.querySelector('.body>.pic');if(pc)c.querySelectorAll('.g,.kind').forEach(e=>{if(hit(e.getBoundingClientRect(),pc.getBoundingClientRect(),0))bad.push('p'+(i+1)+' pic:'+c.innerText.slice(0,18))});const m=c.querySelector('.mid'),h=c.querySelector('.hint');if(m&&m.scrollHeight>m.clientHeight+1)bad.push('p'+(i+1)+' mid:'+c.innerText.slice(0,18).replace(/\\s+/g,' '))})}
  else p.querySelectorAll('.box,.tip,table,.p').forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom>lim)bad.push('p'+(i+1)+' bottom '+e.innerText.slice(0,15).replace(/\\s+/g,' '))});
- p.querySelectorAll('.box').forEach(b=>{const t=b.innerText.slice(0,18).replace(/\\s+/g,' '),q=b.querySelector('.bd>.pic'),L=q&&q.getBoundingClientRect(),z=[...b.querySelectorAll('.bar>span')].map(e=>e.getBoundingClientRect());const B=b.getBoundingClientRect();b.querySelectorAll('svg,.cells>div').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>B.right-2||r.left<B.left+2)bad.push('p'+(i+1)+' side '+t)});if(z[0].right+4>z[1].left)bad.push('p'+(i+1)+' bar '+t);if(L)b.querySelectorAll('.g').forEach(e=>{if(e.getBoundingClientRect().right>L.left+1)bad.push('p'+(i+1)+' pic '+t)})});p.querySelectorAll('.box .g').forEach(e=>{const r=e.getBoundingClientRect(),b=e.closest('.box').getBoundingClientRect();if(r.right>b.right-3)bad.push('p'+(i+1)+' wide '+e.innerText)})});
+ p.querySelectorAll('.bd>[data-fit]').forEach(t=>{const B=t.parentElement,T=t.getBoundingClientRect();if(t.scrollHeight>B.clientHeight+1||[...t.querySelectorAll('.g')].some(g=>{const r=g.getBoundingClientRect();return r.right>T.right+2||r.left<T.left-2}))bad.push('p'+(i+1)+' fit '+t.closest('.box').innerText.slice(0,18).replace(/\\s+/g,' '))});
+ if(p.scrollWidth>p.clientWidth+2||p.scrollHeight>p.clientHeight+2)bad.push('p'+(i+1)+' page');
+ p.querySelectorAll('.box').forEach(b=>{if([b,b.querySelector('.bd')].some(e=>e.scrollHeight>e.clientHeight+3))bad.push('p'+(i+1)+' tall '+b.innerText.slice(0,18).replace(/\\s+/g,' '));const t=b.innerText.slice(0,18).replace(/\\s+/g,' '),q=b.querySelector('.bd>.pic'),L=q&&q.getBoundingClientRect(),z=[...b.querySelectorAll('.bar>span')].map(e=>e.getBoundingClientRect());const B=b.getBoundingClientRect();b.querySelectorAll('svg,.cells>div').forEach(e=>{const r=e.getBoundingClientRect();if(r.right>B.right-2||r.left<B.left+2)bad.push('p'+(i+1)+' side '+t)});if(z[0].right+4>z[1].left)bad.push('p'+(i+1)+' bar '+t);if(L&&L.left>B.left+B.width/2)b.querySelectorAll('.g').forEach(e=>{if(e.getBoundingClientRect().right>L.left+1)bad.push('p'+(i+1)+' pic '+t)})});p.querySelectorAll('.box .g').forEach(e=>{const r=e.getBoundingClientRect(),b=e.closest('.box').getBoundingClientRect();if(r.right>b.right-3)bad.push('p'+(i+1)+' wide '+e.innerText)})});
 document.getElementById('chk').textContent=bad.length?[...new Set(bad)].join(' | ').replace(/[<>]/g,' '):'OK';</script>"""
 
 
@@ -589,9 +593,17 @@ h2{font-size:15pt;margin-top:5mm;line-height:1.2}h2 small{font-size:11pt;color:#
 .sm .mv .pic{width:27mm;height:30mm;margin:0 auto}.mv p{font-size:9pt;font-weight:700;color:#3E4A60;line-height:1.1}.mv .ar{font-size:14pt;font-weight:900;color:#5A657A}.mv b{display:block;font-family:Verdana,'Noto Sans TC';font-weight:900;line-height:1.2;white-space:nowrap}
 ul{list-style:none;text-align:left;font-size:12.5pt;line-height:1.4}li{margin:1.2mm 0}
 .dots{display:grid;gap:1.3mm;margin-top:1.5mm}.dots span{border:.35mm solid #8892A3;border-radius:1.5mm;font-size:9.5pt;font-weight:700;text-align:center;line-height:6.6mm}
+.big3 .pic,.c1 .big3 .pic{width:40mm;height:44mm}.big3 div,.big3 b{font-size:14pt}
+.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 2mm;text-align:left;font-size:14pt;line-height:1.25}.abc>div{display:flex;align-items:center;gap:2.5mm}.abc b{font:900 30pt Verdana}
+.lab{position:relative;width:46mm;height:50mm;flex:none}.c1 .lab .pic{width:46mm;height:50mm}.lab span{position:absolute;transform:translate(-50%,-50%);font:900 22pt Verdana;color:#fff;-webkit-text-stroke:1.8mm #1B2333;paint-order:stroke fill}
 .tip{background:#FFF6D6;border-radius:3mm;padding:3mm 4.5mm;font-size:12.5pt;line-height:1.45;margin-top:4mm}
 table{border-collapse:collapse;width:100%;margin-top:4mm;font-size:11pt}td,th{border:.35mm solid #B9C2D0;padding:0 2.5mm;text-align:left}th{background:#EEF2F8;height:8mm}td.c{width:12mm}
 """
+
+
+def piece(n):
+    """只把中心（1）、邊塊（2）或角塊（3）上色。"""
+    return iso(lambda p, f: HEX[f] if sum(map(abs, p)) == n else GREY)
 
 
 def build_book(stage):
@@ -636,6 +648,20 @@ def build_book(stage):
     three = lambda cs: [(c[0], c[2], c[1]) for c in cs]
 
     if stage == 1:
+        page(top(S, "START", "Meet the Cube", "認識魔術方塊：先看懂方塊和字母") +
+             '<div class="grid c1">' + box(S, "3 kinds of pieces", "<small>三種方塊</small>★", '<div class="cells big3">' + "".join(
+                 f'<div>{piece(n)}<b>{e}</b><br>{d}<br><span class="z">{z}</span></div>' for n, e, d, z in [
+                     (1, "Center", "1 color", "中心：1 個顏色，不會跑掉"), (2, "Edge", "2 colors", "邊塊：2 個顏色"), (3, "Corner", "3 colors", "角塊：3 個顏色")]) + "</div>") +
+             box(S, "What do the letters mean?", "<small>字母是什麼意思？</small>★", '<div class="abc">' + "".join(
+                 f'<div><b class="{FACE_CLS.get(k, "cX")}">{k}</b><span>{e}<br><span class="z">{z}</span></span></div>' for k, e, z in [
+                     ("R", "Right", "右邊"), ("L", "Left", "左邊"), ("U", "Up", "上面"), ("F", "Front", "前面"), ("M", "Middle", "中間")]) + "</div>",
+                 '<div class="lab">' + pic_solved(lambda p: True) + '<span style="left:50%;top:25%">U</span><span style="left:27%;top:63%">F</span><span style="left:73%;top:63%">R</span></div>') +
+             box(S, "How to read the letters", "<small>字母怎麼讀？</small>★", "<ul>" + "".join(
+                 f'<li><b class="en">{k}</b>　{e}<br><span class="z">{z}</span></li>' for k, e, z in [
+                     ("R", "Big letter: look at that side. Turn it like a clock.", "大寫：看著那一面，跟時鐘一樣轉一下。"),
+                     ("R&#39;", "Turn it the other way.", "有一撇：倒過來轉。"),
+                     ("R2", "Do it two times.", "有 2：轉兩次。"),
+                     ("r", "Small letter: two layers together. We write *.", "小寫：兩層一起轉，中文會加 *。")]) + "</ul>") + "</div>")
         page(top(S, "START", "Cube Moves", "轉動代號：先認識這些字母，再開始學公式") +
              '<p class="p">Each letter is one turn. <b class="en">&#39;</b> means turn the other way. <b>2</b> means do it two times.'
              '<br><span class="z">一個字母轉一次；有 &#39; 就反方向轉；有 2 就轉兩次（左左和右右一樣）。</span></p>'
@@ -729,17 +755,25 @@ def build_book(stage):
                          f'<div style="font-size:{size if len(tokens(a)) <= 11 else size - .8}pt">{en(a)}{zh(a)}</div>' + (f'<div class="h">{h}</div>' if h else ""), q)
                      for n, e, ez, q, a, h in part) + "</div>")
     chunk("F", "F2L", "All 41 F2L Pairs", "前兩層完整 41 式", [(no, e, z, pic_f2l(a), a, hz) for no, e, z, a, _, hz in map(f2l_text, F2L)], 12, "c2 six", 10)
+    word = lambda e, z, a, h, hz: box(S, e, f"<small>{z}</small>★", (f'<div style="font-size:12pt">{en(a)}{zh(a)}</div>' if a else "") + f'<div class="h">{h}<br>{hz}</div>')
+    pages[-1] = pages[-1].replace('</div><div class="src">', '</div><h2>Magic words <small>老師的暗號：看到這些字，就做這些動作</small></h2><div class="grid six" style="grid-template-columns:repeat(4,1fr)">' +
+        word("Righty", "手順", "(R U R' U')", "Four moves with your right hand", "右手做四下") + word("Hammer", "槌子", "(R' F R F')", "Down, front, up, back", "下、順、上、逆") +
+        word("Fish", "小魚", "(R U R' U R U2 R')", "Fat fish = the first and last moves use two layers", "胖小魚＝第一步和最後一步轉兩層") +
+        word("Pair", "Pair", "", "A corner and an edge that match, side by side", "顏色一樣的角塊和邊塊黏在一起") + '</div><div class="src">')
     chunk("O", "OLL", "All 57 OLL Shapes", "頂面完整 57 式", [(str(n), *((same_oll(n)[0].split(" (")[0], same_oll(n)[1]) if n in NICK else (SHAPE_EN[q], q)), pic_top(case(a), "oll"), a, OLL_MEMO[n]) for n, q, a in OLL], 12, "c2 six", 10)
     chunk("P", "PLL", "All 21 PLL Cases", "頂層完整 21 式", [(n, f"{n} Perm", gz, pic_top(verify.best_auf(a)[0], "pll"), a, f"{he}<br>{hz}") for n, gz, _, a, hz, he in PLL], 12, "c2 six", 10)
     return "".join(pages)
 
 
-if __name__ == "__main__":
+def check_all():
+    """任一項不過就不輸出。"""
     bad = verify.check()
     known = {m[0] for m in MOVES}
     bad += [f"{c[0]} 用到沒教的代號 {t}" for c in EDGE + CORNER + PCORNER + PEDGE for t in tokens(c[3]) if t not in known]
     bad += [f"{m[0]} 箭頭方向和實際轉動不同" for m in MOVES + PRO_MOVES if not arrow_ok(m[0])]
-    every = [c[3] for c in EDGE + CORNER + PCORNER + PEDGE + CROSS + PLL] + [f[4] for f in F2L] + [o[2] for o in OLL]
+    bad += verify.check_video()
+    every = [c[3] for c in V_DRILL + V_F2L + V_PLL] + [c[1] for c in V_OLL]
+    every += [c[3] for c in EDGE + CORNER + PCORNER + PEDGE + CROSS + PLL] + [f[4] for f in F2L] + [o[2] for o in OLL]
     taught = {m[0][0] for m in MOVES + PRO_MOVES}
     bad += [f"用到沒教的代號 {t}：{a}" for a in every for t in tokens(a) if t[0] not in taught]
     bad += [f"口訣對不到任何公式：{a}" for a in CHANT if a not in {" ".join(tokens(x)) for x in every}]
@@ -747,6 +781,10 @@ if __name__ == "__main__":
     if bad:
         print("驗算不過，不輸出：", *bad, sep="\n")
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    check_all()
     jobs = [("第一階段_講義_兩段式OLL與PLL", lambda: build_book(1), BOOK_CSS),
             ("第一階段_公式卡40張", lambda: sheets(stage1_cards(), "Stage 1: 2-Look OLL + PLL"), CARD_CSS),
             ("第二階段_講義_完整CFOP", lambda: build_book(2), BOOK_CSS),
