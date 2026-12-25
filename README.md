@@ -49,3 +49,8 @@ Every algorithm is checked on a simulated cube before the PDFs are written. 產�
 A summary of the CFOP method.
 
 CFOP 的整理。
+
+Algorithms were checked against these public sites. 公式用這些公開網站核對過：
+
+- J Perm: [OLL](https://jperm.net/algs/oll), [PLL](https://jperm.net/algs/pll), [F2L](https://jperm.net/algs/f2l)
+- SpeedCubeDB: [F2L](https://speedcubedb.com/a/3x3/F2L)
