@@ -350,6 +350,7 @@ if __name__ == "__main__":
     want = sys.argv[1] if len(sys.argv) > 1 else ""
     pages = [("第一階段_A3桌墊", lambda: a3.stage1() + a3.video(), a3.CSS), ("第一階段_講義", lambda: b.build_book(1), b.BOOK_CSS),
              ("第一階段_公式卡40張", lambda: b.sheets(b.stage1_cards(), "Stage 1: 2-Look OLL + PLL"), b.CARD_CSS),
+             ("第二階段_A3桌墊", a3.stage2, a3.CSS),
              ("第二階段_講義", lambda: b.build_book(2), b.BOOK_CSS),
              ("第二階段_公式卡140張", lambda: b.sheets(b.stage2_cards(), "Stage 2: CFOP"), b.CARD_CSS)]
     jobs = []

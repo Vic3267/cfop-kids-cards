@@ -106,8 +106,10 @@ def video():
                "b = another way", "有 b＝另一種轉法，先照圖擺好") + FIT
 
 
-# 標題太長就縮字，不可切掉
-BAR_FIT = """<script>document.querySelectorAll('.bar').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);const w=()=>[...e.children].reduce((k,c)=>k+c.getBoundingClientRect().width,0);while(s>8&&w()>e.clientWidth-20){s-=.4;e.style.fontSize=s+'px'}});</script>"""
+# 標題一行放不下就分兩行（上英文、下譯文），還放不下才縮字
+BAR_FIT = """<script>document.querySelectorAll('.bar').forEach(e=>{const w=()=>[...e.children].reduce((k,c)=>k+c.getBoundingClientRect().width,0),over=()=>w()>e.clientWidth-20,z=e.querySelector('small');
+ if(z&&over()){e.style.lineHeight='1.2';e.style.padding='.5mm 2mm';e.style.alignItems='center';z.style.display='block';z.style.margin='0';let s=parseFloat(getComputedStyle(z).fontSize);while(s>7&&over()){s-=.3;z.style.fontSize=s+'px'}}
+ let f=parseFloat(getComputedStyle(e).fontSize);while(f>8&&over()){f-=.4;e.style.fontSize=f+'px'}});</script>"""
 
 
 def pro(cells_algs):

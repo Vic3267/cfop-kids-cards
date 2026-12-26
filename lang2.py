@@ -2,6 +2,9 @@
 {上左下右} 這種大括號會自動換成該語言的口訣。"""
 
 TEXT2 = """
+先做白色十字 → 再填滿前兩層 | まず 白い 十字 → つぎに 下の 2だん | Chữ thập trắng → rồi hai tầng đầu | Palang putih → kemudian dua lapisan | กากบาทสีขาว → แล้วทำสองชั้นแรก | Croix blanche → puis les deux étages | Weißes Kreuz → dann zwei Ebenen
+Yellow on top, blue in front 黃色朝上、藍色朝自己 | Yellow on top, blue in front 黄色が 上、青が じぶんの ほう | Yellow on top, blue in front / Vàng ở trên, xanh dương về phía em | Yellow on top, blue in front / Kuning di atas, biru menghadap kamu | Yellow on top, blue in front / สีเหลืองอยู่บน สีน้ำเงินหันเข้าหาตัว | Yellow on top, blue in front / Jaune en haut, bleu vers toi | Yellow on top, blue in front / Gelb oben, Blau zu dir
+排好頂層，完成！ | 上の だんを そろえて、できあがり！ | Xếp tầng trên. Xong rồi! | Susun atas. Siap! | จัดชั้นบน เสร็จแล้ว! | Range le dessus. Bravo ! | Oben ordnen. Geschafft!
 正面 | おもて | mặt trước | depan | ด้านหน้า | recto | Vorderseite
 背面 | うら | mặt sau | belakang | ด้านหลัง | verso | Rückseite
 沿虛線裁開，圓圈打洞 | 点線で 切って、まるに あなを あける | Cắt theo đường đứt nét, đục lỗ ở vòng tròn | Potong ikut garis putus-putus, tebuk lubang pada bulatan | ตัดตามเส้นประ เจาะรูที่วงกลม | Coupe sur les pointillés, perce le rond | An den Strichen schneiden, Kreis lochen
