@@ -22,6 +22,24 @@ The desk mat has stage 1 on the front. The back has the cross, basic F2L and oth
 
 桌墊正面是第一階段全部公式；背面是十字、前兩層基本型，以及幾條公式的另一種轉法。
 
+## Other languages 其他語言
+
+Each PDF has English plus one language. 每份都是英文加一種語言。
+
+| Language 語言 | Desk mat 桌墊 (A3) | Stage 1 worksheet 第一階段講義 (A4) |
+|:--|:--|:--|
+| 简体中文 Simplified Chinese | [PDF](翻譯版/第一階段_A3桌墊_簡中.pdf) | [PDF](翻譯版/第一階段_講義_簡中.pdf) |
+| 日本語 Japanese | [PDF](翻譯版/第一階段_A3桌墊_日文.pdf) | [PDF](翻譯版/第一階段_講義_日文.pdf) |
+| Tiếng Việt Vietnamese | [PDF](翻譯版/第一階段_A3桌墊_越南文.pdf) | [PDF](翻譯版/第一階段_講義_越南文.pdf) |
+| Bahasa Melayu Malay | [PDF](翻譯版/第一階段_A3桌墊_馬來文.pdf) | [PDF](翻譯版/第一階段_講義_馬來文.pdf) |
+| ไทย Thai | [PDF](翻譯版/第一階段_A3桌墊_泰文.pdf) | [PDF](翻譯版/第一階段_講義_泰文.pdf) |
+| Français French | [PDF](翻譯版/第一階段_A3桌墊_法文.pdf) | [PDF](翻譯版/第一階段_講義_法文.pdf) |
+| Deutsch German | [PDF](翻譯版/第一階段_A3桌墊_德文.pdf) | [PDF](翻譯版/第一階段_講義_德文.pdf) |
+
+These translations were made by AI and have not been checked by native speakers. Corrections are welcome: please open an issue.
+
+翻譯由 AI 產生，沒有經過母語者校對。發現錯誤歡迎開 issue 告訴我們。
+
 ## How to print 怎麼印
 
 **Desk mat 桌墊**: A3 landscape, two-sided, one sheet. A3 橫式、雙面，一張紙。
@@ -55,6 +73,7 @@ Python 3 and Microsoft Edge on Windows. No extra packages. 需要 Windows、Pyth
 python build.py
 python a3.py
 python zy.py
+python lang.py
 ```
 
 Every algorithm is checked on a simulated cube before the PDFs are written. 產檔前會先用程式模擬方塊，驗算每一條公式。
