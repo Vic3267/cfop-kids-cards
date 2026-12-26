@@ -284,6 +284,21 @@ def zh(alg):
     return wrap(CHANT.get(" ".join(tokens(alg)), alg), zh_token, "zh")
 
 
+# 講義裡指定斷行的口訣：每行幾組
+ROWS = {"M2 U' M2 U' M' U2 M2 U2 M'": (2, 1, 1)}
+
+
+def zh_rows(alg):
+    s, rows = zh(alg), ROWS.get(" ".join(tokens(alg)))
+    if not rows:
+        return s
+    gs = s.split(' <span class="g')
+    if len(gs) != sum(rows):
+        sys.exit(f"指定斷行和組數不合：{alg}")
+    ends = {sum(rows[:i + 1]) for i in range(len(rows) - 1)}
+    return "".join(("<br>" if i in ends else " " if i else "") + ('<span class="g' if i else "") + g for i, g in enumerate(gs))
+
+
 # ---------------------------------------------------------------- 共用內容
 def two_look_pic(c):
     no, alg = c[0], c[3]
@@ -350,8 +365,8 @@ body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#1B2333}
 .page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
 .page:last-child{break-after:auto}
 svg{display:block}i{font-style:normal}
-.alg{font-weight:800;line-height:1.35}.alg .g{display:inline-block;white-space:nowrap;background:#F1F4F9;border-radius:1.6mm;padding:0 1.3mm;margin:.45mm .1mm}
-.alg .g.one{background:none;padding:0 .7mm}
+.alg{font-weight:800;line-height:1.35}.alg .g{display:inline-block;white-space:nowrap;background:#E3E9F3;outline:.2mm solid #9FADC4;outline-offset:-.2mm;border-radius:1.6mm;padding:0 1.3mm;margin:.45mm .1mm}
+.alg .g.one{background:none;outline:none;padding:0 .7mm}
 .zh{font-family:Verdana,'Noto Sans TC',sans-serif}
 .en{font-family:Verdana,'Noto Sans TC',sans-serif;font-weight:700}
 .cR{color:#D0211C}.cU{color:#8F6400}.cF{color:#155BC2}.cL{color:#D35F00}.cX{color:#7A2C9E}
@@ -757,7 +772,7 @@ def build_book(stage, roomy=False):
             page(top(DECK[k], f"ALL {deck}", f'<span style="font-size:20pt">{t} ({'–'.join(dict.fromkeys((part[0][0], part[-1][0])))})</span>', z + "　Learn one a day. 一天學一個。") +
                  f'<div class="grid {cls}">' + "".join(
                      box(DECK[k], f"{e}<small>{ez}</small>", n,
-                         f'<div style="font-size:{size if len(tokens(a)) <= 11 else size - .8}pt">{en(a)}{zh(a)}</div>' + (f'<div class="h">{h}</div>' if h else ""), q)
+                         f'<div style="font-size:{size if len(tokens(a)) <= 11 else size - .8}pt">{en(a)}{zh_rows(a)}</div>' + (f'<div class="h">{h}</div>' if h else ""), q)
                      for n, e, ez, q, a, h in part) + "</div>")
     chunk("F", "F2L", "All 41 F2L Pairs", "前兩層完整 41 式", [(no, e, z, pic_f2l(a), a, hz) for no, e, z, a, _, hz in map(f2l_text, F2L)], 12, "c2 six", 10)
     word = lambda e, z, a, h, hz: box(S, e, f"<small>{z}</small>★", (f'<div style="font-size:12pt">{en(a)}{zh(a)}</div>' if a else "") + f'<div class="h">{h}<br>{hz}</div>')
