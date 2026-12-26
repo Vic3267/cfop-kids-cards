@@ -59,6 +59,12 @@ These translations were made by AI and have not been checked by native speakers.
 
 Each card is 95 × 54 mm. 每張卡 95 × 54 mm。
 
+## Practice timer 練習計時
+
+We recommend [csTimer](https://cstimer.net/), a free online cube timer. It gives you a scramble, times your solve and keeps your results.
+
+推薦大家用 [csTimer](https://cstimer.net/)：免費的線上魔術方塊計時器，會出打亂步驟、幫你計時，也會記錄成績。
+
 ## Chinese move words 中文口訣
 
 | Move 代號 | 中文 | Move 代號 | 中文 |
