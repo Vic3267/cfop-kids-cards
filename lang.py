@@ -303,7 +303,7 @@ def css(lg):
 SHRINK = """<script>
 const set=(e,k)=>e.style.setProperty('--k',k);
 document.querySelectorAll('.bar').forEach(b=>{const z=b.querySelectorAll(':scope>span'),ok=()=>z[0].getBoundingClientRect().right+6<=z[1].getBoundingClientRect().left&&z[1].getBoundingClientRect().right<=b.getBoundingClientRect().right-4;const f=parseFloat(getComputedStyle(b).fontSize),fs=k=>b.style.fontSize=f*k+'px';for(let k=1;k>=.88&&!ok();k-=.03)fs(k);const cd=b.closest('.card');for(let k=1;k>=(cd?.85:.7)&&!ok();k-=.05)set(b,k);
- if(cd&&!ok()){const t=z[1];t.style.cssText='white-space:normal;text-align:right;line-height:1.05;margin-left:3mm;min-width:0';z[0].style.flex='none';set(b,1);t.querySelectorAll('span').forEach(e=>e.style.fontSize='1em');for(let s=10.5;s>=7;s-=.5){t.style.fontSize=s+'pt';if(ok()&&t.scrollWidth<=t.clientWidth+1&&t.getBoundingClientRect().height<=b.clientHeight)break}}
+ if(cd&&!ok()){const t=z[1];t.style.cssText='white-space:normal;text-align:right;line-height:1.05;margin-left:3mm;min-width:0';z[0].style.flex='none';set(b,1);t.querySelectorAll('span').forEach(e=>e.style.fontSize='1em');const go=lo=>{for(let s=10.5;s>=lo;s-=.5){t.style.fontSize=s+'pt';if(ok()&&t.scrollWidth<=t.clientWidth+1&&t.getBoundingClientRect().height<=b.clientHeight)return 1}},q=z[0].querySelector('small');if(!go(8.5)){if(q){z[0].style.cssText='flex:none;display:flex;align-items:center';q.style.cssText='white-space:normal;width:18mm;font-size:8pt;line-height:1.05;margin-right:0'};go(7)}}
  for(let k=.85;k>=.76&&!ok();k-=.03)fs(k)});
 document.querySelectorAll('.top').forEach(t=>{for(let k=1;k>=.6&&t.scrollWidth>t.clientWidth+1;k-=.05)set(t,k)});
 document.querySelectorAll('.box .bd>.txt:not([data-fit]) .alg.zh').forEach(a=>{const T=a.closest('.txt'),ok=()=>{const r=T.getBoundingClientRect();return[...a.querySelectorAll('.g')].every(g=>{const q=g.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})};
@@ -322,6 +322,15 @@ document.querySelectorAll('.back .list').forEach(l=>{const m=l.closest('.mid');f
 CARD_REFIT = """<script>
 const over=m=>{const q=m.getBoundingClientRect();return m.scrollHeight>m.clientHeight+1||[...m.querySelectorAll('.g')].some(g=>{const r=g.getBoundingClientRect();return r.left<q.left-1||r.right>q.right+1})};
 document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{const i=m.closest('.card').querySelector('.body>.pic');if(i&&(over(m)||parseFloat(m.style.fontSize)<12)){i.style.width='24mm';i.style.height='26.5mm'}});
+</script>"""
+# 字長的語言：口訣或提示還是太小的那幾張，提示移到卡片最下面用滿整個寬度，高度都給口訣
+CARD_WIDE = """<script>
+document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{const c=m.closest('.card'),h=c.querySelector('.hint'),i=c.querySelector('.body>.pic');if(!h||!i)return;
+ const small=[...h.querySelectorAll('.tl')].some(e=>parseFloat(getComputedStyle(e).fontSize)<8.4*96/72);
+ if(!(over(m)||parseFloat(m.style.fontSize)<14||small))return;
+ i.style.width='24mm';i.style.height='26.5mm';c.appendChild(h);m.querySelector('.alg').style.lineHeight=1.15;m.querySelectorAll('.g').forEach(g=>g.style.marginBlock='.25mm');i.querySelectorAll('text').forEach(t=>t.style.fontSize='13px');
+ h.style.cssText='text-align:center;font-size:9.5pt;line-height:1.2';h.querySelectorAll('span[style]').forEach(e=>e.style.fontSize='1em');
+ const lim=c.getBoundingClientRect().height*.165;for(let k=1;k>=.86&&h.getBoundingClientRect().height>lim;k-=.02)h.style.setProperty('--k',k)});
 </script>"""
 CARD_LAST = """<script>
 document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{for(let s=9.5;s>=8.5&&over(m);s-=.5)m.style.fontSize=s+'pt'});
@@ -361,7 +370,7 @@ if __name__ == "__main__":
         for lg, name in LANGS.items():
             n = f"翻譯版/{kind}_{name}"
             if want in (lg, "") or want in n:
-                t = translate(lg, page if lg == "zh-Hans" else wide).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + CARD_LAST)
+                t = translate(lg, page if lg == "zh-Hans" else wide).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + (CARD_WIDE + b.FIT_JS if lg in ("fr", "de", "vi", "ms") else "") + CARD_LAST)
                 jobs.append((n, t + SHRINK, style + css(lg)))
     fail = []
 
