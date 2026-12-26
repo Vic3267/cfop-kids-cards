@@ -14,8 +14,8 @@ Start with stage 1. 先學第一階段就好。
 
 | | What it is for 用途 | Stage 1 第一階段：two-look OLL and PLL 兩段式 | Stage 2 第二階段：full CFOP 完整版 |
 |:--|:--|:--|:--|
-| **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [English + Chinese 中英文](第一階段_A3桌墊.pdf)<br>[Zhuyin 注音版](第一階段_A3桌墊_注音版.pdf) | |
-| **A4 worksheet 講義** | Learn step by step. 一步一步學 | [English + Chinese 中英文](第一階段_講義_兩段式OLL與PLL.pdf)<br>[Zhuyin 注音版](第一階段_講義_注音版.pdf) | [English + Chinese 中英文](第二階段_講義_完整CFOP.pdf) |
+| **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [English + Traditional Chinese 繁體中文＋英文（無注音）](第一階段_A3桌墊.pdf)<br>[With zhuyin 繁體中文＋英文（有注音）](第一階段_A3桌墊_注音版.pdf) | |
+| **A4 worksheet 講義** | Learn step by step. 一步一步學 | [English + Traditional Chinese 繁體中文＋英文（無注音）](第一階段_講義_兩段式OLL與PLL.pdf)<br>[With zhuyin 繁體中文＋英文（有注音）](第一階段_講義_注音版.pdf) | [English + Traditional Chinese 繁體中文＋英文（無注音）](第二階段_講義_完整CFOP.pdf) |
 | **Cards 公式卡** | Cut, punch and put on a ring. 裁切、打洞、串鐵環 | [40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | [140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) |
 
 The desk mat has stage 1 on the front. The back has the cross, basic F2L and other ways to do some stage 1 formulas.
