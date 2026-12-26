@@ -118,8 +118,9 @@ def pro(cells_algs):
     return [m for m in b.PRO_MOVES if m[0] in used]
 
 
-def stage2():
-    """第二階段，照步驟分三張：十字＋F2L；OLL 1–42；OLL 43–57 背面 PLL，都是雙面。"""
+def stage2(long=False):
+    """第二階段，照步驟分三張：十字＋F2L；OLL 1–42；OLL 43–57 背面 PLL，都是雙面。
+    long＝日、越、馬來、泰、法、德：口訣字長，改四張、格子放大。"""
     f2 = [cell(D["C"], c[0], c[2], c[1], b.pic_cross(c[3]), c[3], 24, 30) for c in CROSS]
     f2 += [cell(D["F"], no, e, z, b.pic_f2l(a), a, 20, 27) for no, e, z, a, _, _ in map(b.f2l_text, F2L)]
     name = lambda n, q: (short(b.same_oll(n)[0]), b.same_oll(n)[1].split("(")[0].strip()) if n in b.NICK else (b.SHAPE_EN[q], q)
@@ -128,6 +129,15 @@ def stage2():
     if (len(f2), len(ol), len(pl)) != (45, 57, 21):
         sys.exit("第二階段公式數量不對")
     ms = lambda algs: moves(pro(algs))
+    if long:
+        fk, oz = ("Yellow on top, blue in front", "黃色朝上、藍色朝自己"), "把頂面變成全黃"
+        pm = ms([p[3] for p in PLL])
+        F, O, P = (lambda t, z, body: mat(D["F"], "STAGE 2", t, z, body, *fk)), (lambda t, body: mat(D["O"], "STAGE 2", t, oz, body)), (lambda t, body: mat(D["P"], "STAGE 2", t, "排好頂層，完成！", body))
+        return (F("Cross + F2L (F1–F11)", "先做白色十字 → 再填滿前兩層", ms([c[3] for c in CROSS] + [f[4] for f in F2L]) + grid(5, 3, f2[:15], 1, "six"))
+                + F("F2L (F12–F26)", "前兩層", grid(5, 3, f2[15:30], 1, "six")) + F("F2L (F27–F41)", "前兩層", grid(5, 3, f2[30:], 1, "six"))
+                + O("OLL (1–18)", ms([o[2] for o in OLL]) + grid(6, 3, ol[:18], 1, "six nofront"))
+                + O("OLL (19–39)", grid(7, 3, ol[18:39], 1, "six nofront")) + O("OLL (40–57)", grid(6, 3, ol[39:], 1, "six nofront"))
+                + P("PLL (Aa–Jb)", pm + grid(4, 3, pl[:11], 1, "six nofront")) + P("PLL (Na–Z)", pm + grid(4, 3, pl[11:], 1, "six nofront")) + BAR_FIT + FIT)
     return (mat(D["F"], "STAGE 2", "Cross + F2L (F1–F17)", "先做白色十字 → 再填滿前兩層", ms([c[3] for c in CROSS] + [f[4] for f in F2L]) + grid(7, 3, f2[:21], 1, "six"),
                 "Yellow on top, blue in front", "黃色朝上、藍色朝自己")
             + mat(D["F"], "STAGE 2", "F2L (F18–F41)", "前兩層", grid(6, 4, f2[21:], 1, "six"), "Yellow on top, blue in front", "黃色朝上、藍色朝自己")

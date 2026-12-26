@@ -50,8 +50,8 @@ These translations were made by AI and have not been checked by native speakers.
 
 ## 怎麼印 How to print
 
-**桌墊**：A3 橫式、雙面；第一階段 1 張紙，第二階段 3 張紙。<br>
-**Desk mats**: A3 landscape, two-sided. Stage 1 is one sheet, stage 2 is three sheets.
+**桌墊**：A3 橫式、雙面；第一階段 1 張紙，第二階段 3 張紙（日、越、馬來、泰、法、德文版字比較長，放大成 4 張紙）。<br>
+**Desk mats**: A3 landscape, two-sided. Stage 1 is one sheet, stage 2 is three sheets (four sheets in Japanese, Vietnamese, Malay, Thai, French and German, so the words stay large).
 
 **講義**：A4 直式。<br>
 **Worksheets**: A4 portrait.

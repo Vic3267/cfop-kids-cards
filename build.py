@@ -583,6 +583,7 @@ h2{font-size:15pt;margin-top:5mm;line-height:1.2}h2 small{font-size:11pt;color:#
 .c3 .pic{width:18mm;height:18mm}.c3 .bd{gap:.5mm;padding-top:.6mm}.c3 .alg .g{padding:0 .7mm;margin:.2mm 0;border-radius:1mm}
 .c3 .zh,.six .zh{border-top:.2mm dashed #C3CAD6;margin-top:.5mm;padding-top:.5mm}
 .six{gap:1.5mm;margin-top:2.5mm}.six .box{padding:1.2mm}.six .bar{font-size:10.5pt;line-height:5.6mm}.six .pic{width:26mm;height:26mm}.six .h{font-size:8.5pt}.six .bd{padding-top:.8mm}
+.roomy .pic{width:31mm;height:31mm}.roomy .h{font-size:10pt}.roomy .bar{font-size:12pt;line-height:6.4mm}
 .tt{gap:2mm;margin-top:3mm}.tt .box{padding:1.5mm 2mm}.tt .bar{line-height:6.6mm}.tt .bd{padding-top:.8mm}.tt .zn{margin-top:.7mm;padding-top:.7mm}.tt .tip{font-size:11.5pt;padding:2mm 4mm}
 .cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1mm;width:100%;text-align:center}
 .cells .pic{width:25mm;height:28mm;margin:0 auto}.cells b{font-size:16pt;font-family:Verdana,'Noto Sans TC';line-height:1.2}.cells div{font-size:10pt;line-height:1.3}
@@ -606,7 +607,8 @@ def piece(n):
     return iso(lambda p, f: HEX[f] if sum(map(abs, p)) == n else GREY)
 
 
-def build_book(stage):
+def build_book(stage, roomy=False):
+    """roomy＝翻譯版：口訣字長，公式頁一頁 8 格、字和圖放大。"""
     pages = []
     S = DECK["start"]
 
@@ -747,9 +749,11 @@ def build_book(stage):
              dots("F", "F2L F1–F41", range(1, 42), 15) + dots("O", "OLL 1–57", range(1, 58), 15) + dots("P", "PLL", [x[0] for x in PLL], 11))
 
     def chunk(k, deck, t, z, xs, per, cls, size):
+        if roomy:
+            per, cls, size = 8, cls + " roomy", 13
         for i in range(0, len(xs), per):
             part = xs[i:i + per]
-            page(top(DECK[k], f"ALL {deck}", f'<span style="font-size:20pt">{t} ({part[0][0]}–{part[-1][0]})</span>', z + "　Learn one a day. 一天學一個。") +
+            page(top(DECK[k], f"ALL {deck}", f'<span style="font-size:20pt">{t} ({'–'.join(dict.fromkeys((part[0][0], part[-1][0])))})</span>', z + "　Learn one a day. 一天學一個。") +
                  f'<div class="grid {cls}">' + "".join(
                      box(DECK[k], f"{e}<small>{ez}</small>", n,
                          f'<div style="font-size:{size if len(tokens(a)) <= 11 else size - .8}pt">{en(a)}{zh(a)}</div>' + (f'<div class="h">{h}</div>' if h else ""), q)

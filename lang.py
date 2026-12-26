@@ -289,6 +289,7 @@ def css(lg):
     r = {"ja": .86}.get(lg, .78)
     if lg == "ja":                                    # 日文照空格斷行，不把單字拆開
         s += ".tl{word-break:keep-all;overflow-wrap:anywhere}"
+    s += "svg{overflow:visible}svg text[y='101.5']{font-size:11px}"      # 圖縮小了，「前面」標籤放大補回來
     return s + (f".box .bd>svg.pic[style]{{width:{29 if lg == 'ja' else 25}mm!important;height:{29 if lg == 'ja' else 25}mm!important}}"
                 f".zh i{{font-size:{r}em}}.zh.alg .g{{word-spacing:.12em}}"
                 f".moves b+b{{display:block;margin:0!important;font-size:{12 if lg == 'ja' else 10.5}pt!important}}"
@@ -356,10 +357,11 @@ if __name__ == "__main__":
     jobs = []
     for kind, make, style in pages:
         page = make()
+        wide = {"第二階段_A3桌墊": lambda: a3.stage2(True), "第二階段_講義": lambda: b.build_book(2, True)}.get(kind, lambda: page)()   # 外語口訣字長：格子放大、多幾頁；簡中沿用中文版面
         for lg, name in LANGS.items():
             n = f"翻譯版/{kind}_{name}"
             if want in (lg, "") or want in n:
-                t = translate(lg, page).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + CARD_LAST)
+                t = translate(lg, page if lg == "zh-Hans" else wide).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + CARD_LAST)
                 jobs.append((n, t + SHRINK, style + css(lg)))
     fail = []
 
