@@ -53,8 +53,8 @@ T字坦克 | せんしゃ | Xe tăng | Kereta kebal | รถถัง | Char | P
 手順二 | 右手 2 | Tay phải 2 | Tangan kanan 2 | มือขวา 2 | Main droite 2 | Rechte Hand 2
 白色朝上 | 白が 上 | Trắng ở trên | Putih di atas | สีขาวอยู่บน | Blanc en haut | Weiß oben
 白色朝前 | 白が まえ | Trắng ở trước | Putih di depan | สีขาวอยู่หน้า | Blanc devant | Weiß vorne
-在右邊夾層 | まん中の 右 | giữa, phải | tengah, kanan | ชั้นกลาง ขวา | milieu, droite | Mitte, rechts
-在左邊夾層 | まん中の 左 | giữa, trái | tengah, kiri | ชั้นกลาง ซ้าย | milieu, gauche | Mitte, links
+在右邊夾層 | まん中の 右 | Giữa, phải | Tengah, kanan | ชั้นกลาง ขวา | Milieu, droite | Mitte, rechts
+在左邊夾層 | まん中の 左 | Giữa, trái | Tengah, kiri | ชั้นกลาง ซ้าย | Milieu, gauche | Mitte, links
 右手 Pair | 右手 ペア | Cặp tay phải | Pasangan kanan | คู่ มือขวา | Paire, main droite | Paar, rechte Hand
 左手 Pair | 左手 ペア | Cặp tay trái | Pasangan kiri | คู่ มือซ้าย | Paire, main gauche | Paar, linke Hand
 右手 分離 | 右手 はなれている | Tách rời, tay phải | Terpisah, kanan | แยกกัน มือขวา | Séparés, droite | Getrennt, rechts
@@ -84,8 +84,8 @@ T字坦克 | せんしゃ | Xe tăng | Kereta kebal | รถถัง | Char | P
 頂層往左 | 上の だんを 左へ | Tầng trên sang trái | Atas ke kiri | ชั้นบนไปซ้าย | Dessus à gauche | Oben nach links
 頂層往右 | 上の だんを 右へ | Tầng trên sang phải | Atas ke kanan | ชั้นบนไปขวา | Dessus à droite | Oben nach rechts
 頂層往左兩次 | 上の だんを 左へ 2かい | Tầng trên sang trái 2 lần | Atas ke kiri 2 kali | ชั้นบนไปซ้าย 2 ครั้ง | Dessus à gauche, 2 fois | Oben nach links, 2-mal
-前面順時針 | とけいまわり | theo kim đồng hồ | ikut arah jam | ตามเข็มนาฬิกา | sens horaire | wie die Uhr
-前面逆時針 | はんたいまわり | ngược kim đồng hồ | lawan arah jam | ทวนเข็มนาฬิกา | sens inverse | gegen die Uhr
+前面順時針 | とけいまわり | Theo kim đồng hồ | Ikut arah jam | ตามเข็มนาฬิกา | Sens horaire | Wie die Uhr
+前面逆時針 | はんたいまわり | Ngược kim đồng hồ | Lawan arah jam | ทวนเข็มนาฬิกา | Sens inverse | Gegen die Uhr
 轉動代號：左手、兩層、中間 | まわしかた：左手、2だん、まん中 | Ký hiệu xoay: tay trái, hai tầng, tầng giữa | Simbol pusingan: tangan kiri, dua lapisan, tengah | สัญลักษณ์การหมุน: มือซ้าย สองชั้น ชั้นกลาง | Les mouvements : main gauche, deux étages, milieu | Drehzeichen: linke Hand, zwei Ebenen, Mitte
 左邊往上 | 左を 上へ | Bên trái lên | Kiri ke atas | ด้านซ้ายขึ้น | Gauche vers le haut | Links hoch
 左邊往下 | 左を 下へ | Bên trái xuống | Kiri ke bawah | ด้านซ้ายลง | Gauche vers le bas | Links runter
@@ -370,7 +370,7 @@ if __name__ == "__main__":
         for lg, name in LANGS.items():
             n = f"翻譯版/{kind}_{name}"
             if want in (lg, "") or want in n:
-                t = translate(lg, page if lg == "zh-Hans" else wide).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + (CARD_WIDE + b.FIT_JS if lg in ("fr", "de", "vi", "ms") else "") + CARD_LAST)
+                t = translate(lg, page if lg == "zh-Hans" else wide).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + (CARD_WIDE + b.FIT_JS if lg in ("fr", "de", "vi", "ms") else CARD_WIDE.replace("||small", "") + b.FIT_JS if lg == "th" else "") + CARD_LAST)
                 jobs.append((n, t + SHRINK, style + css(lg)))
     fail = []
 
