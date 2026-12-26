@@ -1,4 +1,4 @@
-"""注音版：zy() 幫 HTML 裡每個國字加注音；直接執行＝產第一階段 A4 講義注音版。
+"""注音版：zy() 幫 HTML 裡每個國字加注音；直接執行＝產第一階段 A4 講義與公式卡注音版（可加檔名關鍵字）。
 注音標本調（一、不 不變調），同國小課本。字典沒有的字會停止，不會漏標。"""
 import re
 import sys
@@ -15,7 +15,7 @@ TABLE = """
 箭ㄐㄧㄢˋ 頭ㄊㄡˊ 管ㄍㄨㄢˇ 現ㄒㄧㄢˋ 哪ㄋㄚˇ 從ㄘㄨㄥˊ 到ㄉㄠˋ 像ㄒㄧㄤˋ 找ㄓㄠˇ 接ㄐㄧㄝ 學ㄒㄩㄝˊ 送ㄙㄨㄥˋ 組ㄗㄨˇ 最ㄗㄨㄟˋ 齊ㄑㄧˊ 讓ㄖㄤˋ 練ㄌㄧㄢˋ 習ㄒㄧˊ 表ㄅㄧㄠˇ
 每ㄇㄟˇ 天ㄊㄧㄢ 打ㄉㄚˇ 勾ㄍㄡ 我ㄨㄛˇ 快ㄎㄨㄞˋ 秒ㄇㄧㄠˇ 日ㄖˋ 期ㄑㄧˊ 紀ㄐㄧˋ 錄ㄌㄨˋ 階ㄐㄧㄝ 段ㄉㄨㄢˋ 第ㄉㄧˋ 步ㄅㄨˋ 橫ㄏㄥˊ 和ㄏㄢˋ 隻ㄓ 半ㄅㄢˋ 各ㄍㄜˋ
 反ㄈㄢˇ 相ㄒㄧㄤ 找ㄓㄠˇ 排ㄆㄞˊ 隔ㄍㄜˊ 壁ㄅㄧˋ 它ㄊㄚ 你ㄋㄧˇ 只ㄓˇ 已ㄧˇ 經ㄐㄧㄥ 跳ㄊㄧㄠˋ 頁ㄧㄝˋ 完ㄨㄢˊ 新ㄒㄧㄣ 舊ㄐㄧㄡˋ 複ㄈㄨˋ 名ㄇㄧㄥˊ 地ㄉㄧˋ 照ㄓㄠˋ 選ㄒㄩㄢˇ 比ㄅㄧˇ 類ㄌㄟˋ 槌ㄔㄨㄟˊ 子ㄗ˙
-擺ㄅㄞˇ 太ㄊㄞˋ 棒ㄅㄤˋ 記ㄐㄧˋ 得ㄉㄜ˙ 懂ㄉㄨㄥˇ 很ㄏㄣˇ 多ㄉㄨㄛ 少ㄕㄠˇ 教ㄐㄧㄠ 所ㄙㄨㄛˇ 以ㄧˇ 如ㄖㄨˊ 果ㄍㄨㄛˇ 長ㄔㄤˊ
+擺ㄅㄞˇ 太ㄊㄞˋ 棒ㄅㄤˋ 記ㄐㄧˋ 得ㄉㄜ˙ 懂ㄉㄨㄥˇ 很ㄏㄣˇ 多ㄉㄨㄛ 少ㄕㄠˇ 教ㄐㄧㄠ 所ㄙㄨㄛˇ 以ㄧˇ 如ㄖㄨˊ 果ㄍㄨㄛˇ 長ㄔㄤˊ 筆ㄅㄧˇ 技ㄐㄧˋ 巧ㄑㄧㄠˇ 向ㄒㄧㄤˋ 針ㄓㄣ
 """
 ZY = {w[0]: w[1:] for w in TABLE.split()}
 PHRASE = {"時候": ["ㄕˊ", "ㄏㄡˋ"]}     # 破音字在這裡依詞指定
@@ -139,7 +139,61 @@ def book():
     return zy("".join(pages))
 
 
+CARD_CSS = """
+.back .bar{font-size:14.5pt}.back .bar>span{display:flex;align-items:center}.back .body>.pic{width:26mm;height:28.6mm}
+.back .hint{font-size:12pt;line-height:1.35;font-weight:500}
+.back .mv{grid-template-columns:31mm 26mm 4mm 26mm}.back .mv svg{width:26mm;height:28.6mm}.back .mv p{font-size:12pt}
+.back .mv b .zy{line-height:1.2}
+"""
+# 公式卡背面的短句；沒列到的卡會出錯停止，不會漏
+HINT = {"O1": "黃線橫著放", "O2": "黃色在後面和左邊", "O3": "先做 O1，再做 O2", "O4": "魚頭在左下<br>黃燈在右邊", "O5": "用左手做", "O6": "兩個黃燈在後面",
+        "O7": "右燈魚做兩次", "O8": "兩個黃燈在左邊", "O9": "黃色角在右邊", "O10": "黃色角在<br>左後和右前", "P1": "同色的眼睛放左邊",
+        "P2": "沒有同色的眼睛", "P3": "整排同色的放後面", "P4": "整排同色的放後面", "P5": "和對面換", "P6": "和隔壁換"}
+
+
+def tip(m):
+    """代號卡的短句。"""
+    if m[0] == "M":
+        return {"M": "用推的", "M'": "公式唸<br>「中」", "M2": "公式唸<br>「中中」"}[m]
+    if m[0] == "r":
+        return "兩層一起"
+    if m[0] == "L":
+        return "用左手"
+    return "轉兩次" if "2" in m else "反方向" if "'" in m else ""
+
+
+def cards():
+    """公式卡：正面和原版一樣（英文），背面中文加注音。"""
+    import build as b
+    from data import CORNER, EDGE, PCORNER, PEDGE
+    fronts, backs = [c[0] for c in b.stage1_cards()], []
+    for m, _, z in b.MOVES:
+        k, zt = b.FACE_CLS.get(m[0], "cX"), b.MOVE_WORD.get(m, b.zh_token(m))
+        size = 22 if len(zt.rstrip("*")) == 2 else 30 if "*" in zt else 36
+        body = (f'<div class="mid"><div class="mv"><div class="lt"><b class="{k}" style="font-size:{size}pt">{b.move_zh(m)}</b>'
+                f'<b class="{k}" style="font-size:18pt">{m.replace(chr(39), "’")}</b><p>{tip(m)}</p></div>'
+                f'<div>{b.pic_move(m)}<p>這樣轉</p></div><div class="ar">→</div><div>{b.pic_after(m)}<p>轉完</p></div></div></div>')
+        backs.append(b.plain(b.DECK["start"], "", "", b.MNO[m], "", z, "", body)[1])
+    for c in EDGE + CORNER + PCORNER + PEDGE:
+        nxt = "O4–O10" if c in EDGE else "P3–P6" if c in PCORNER else ""
+        more = f"<br><b>接著做 {nxt}</b>" if nxt else "<br><b>轉上面，對齊</b>" if c in PEDGE else ""
+        name = c[1].split("(")[0].strip().replace("＋", "和")
+        backs.append(b.plain(b.DECK[c[0][0]], "", "", c[0], "", name, "",
+                             f'<div class="mid" data-fit="27">{b.zh(c[3])}</div><div class="hint">{HINT[c[0]]}{more}</div>', b.two_look_pic(c))[1])
+    if len(fronts) != len(backs):
+        sys.exit("正反面張數不同")
+    page = b.sheets(list(zip(fronts, backs)), "Stage 1: 2-Look OLL + PLL")
+    feet = re.findall(r'<div class="foot">.*?</div>', page)      # 頁尾是給大人看的裁切說明，字太小不加注音
+    page = zy(re.sub(r'<div class="foot">.*?</div>', "<foot>", page))
+    for f in feet:
+        page = page.replace("<foot>", f, 1)
+    return page
+
+
 if __name__ == "__main__":
     import build
     build.check_all()
-    build.to_pdf("第一階段_講義_注音版", book(), CSS + ZY_CSS)
+    want = sys.argv[1] if len(sys.argv) > 1 else ""
+    for n, make, css in (("第一階段_講義_注音版", book, CSS), ("第一階段_公式卡40張_注音版", cards, build.CARD_CSS + CARD_CSS)):
+        if want in n:
+            build.to_pdf(n, make(), css + ZY_CSS)

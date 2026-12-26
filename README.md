@@ -18,7 +18,7 @@ All files in this table are in English and Traditional Chinese. 這張表的檔�
 |:--|:--|:--|:--|:--|
 | **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [PDF](第一階段_A3桌墊.pdf) | [PDF](第一階段_A3桌墊_注音版.pdf) | |
 | **A4 worksheet 講義** | Learn step by step. 一步一步學 | [PDF](第一階段_講義_兩段式OLL與PLL.pdf) | [PDF](第一階段_講義_注音版.pdf) | [PDF](第二階段_講義_完整CFOP.pdf) |
-| **Cards 公式卡** | Cut, punch and put on a ring. 裁切、打洞、串鐵環 | [PDF: 40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | | [PDF: 140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) |
+| **Cards 公式卡** | Cut, punch and put on a ring. 裁切、打洞、串鐵環 | [PDF: 40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | [PDF: 40 cards, 4 sheets 張紙](第一階段_公式卡40張_注音版.pdf) | [PDF: 140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) |
 
 Stage 1 is two-look OLL and PLL. Stage 2 is full CFOP. 第一階段是兩段式 OLL 與 PLL，第二階段是完整 CFOP。
 
