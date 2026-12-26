@@ -16,15 +16,19 @@ All files in this table are in English and Traditional Chinese. 這張表的檔�
 
 | | What it is for 用途 | Stage 1, no zhuyin 第一階段（無注音） | Stage 1, with zhuyin 第一階段（有注音） | Stage 2, no zhuyin 第二階段（無注音） |
 |:--|:--|:--|:--|:--|
-| **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [PDF](第一階段_A3桌墊.pdf) | [PDF](第一階段_A3桌墊_注音版.pdf) | |
+| **A3 desk mat 桌墊** | Keep it on the desk and read the formulas. 放桌上，直接看公式 | [PDF](第一階段_A3桌墊.pdf) | [PDF](第一階段_A3桌墊_注音版.pdf) | [PDF: 3 sheets 張紙](第二階段_A3桌墊.pdf) |
 | **A4 worksheet 講義** | Learn step by step. 一步一步學 | [PDF](第一階段_講義_兩段式OLL與PLL.pdf) | [PDF](第一階段_講義_注音版.pdf) | [PDF](第二階段_講義_完整CFOP.pdf) |
 | **Cards 公式卡** | Cut, punch and put on a ring. 裁切、打洞、串鐵環 | [PDF: 40 cards, 4 sheets 張紙](第一階段_公式卡40張.pdf) | [PDF: 40 cards, 4 sheets 張紙](第一階段_公式卡40張_注音版.pdf) | [PDF: 140 cards, 14 sheets 張紙](第二階段_公式卡140張.pdf) |
 
 Stage 1 is two-look OLL and PLL. Stage 2 is full CFOP. 第一階段是兩段式 OLL 與 PLL，第二階段是完整 CFOP。
 
-The desk mat has stage 1 on the front. The back has the cross, basic F2L and other ways to do some stage 1 formulas.
+The stage 1 desk mat has all stage 1 formulas on the front. The back has the cross, basic F2L and other ways to do some stage 1 formulas.
 
-桌墊正面是第一階段全部公式；背面是十字、前兩層基本型，以及幾條公式的另一種轉法。
+第一階段桌墊正面是第一階段全部公式；背面是十字、前兩層基本型，以及幾條公式的另一種轉法。
+
+The stage 2 desk mats have every stage 2 formula on three sheets: cross and F2L, OLL 1–42, then OLL 43–57 with PLL on the back.
+
+第二階段桌墊有第二階段全部公式，共三張：十字和 F2L、OLL 1–42、OLL 43–57（背面是 PLL）。
 
 ## Other languages 其他語言
 
@@ -46,7 +50,7 @@ These translations were made by AI and have not been checked by native speakers.
 
 ## How to print 怎麼印
 
-**Desk mat 桌墊**: A3 landscape, two-sided, one sheet. A3 橫式、雙面，一張紙。
+**Desk mats 桌墊**: A3 landscape, two-sided. Stage 1 is one sheet, stage 2 is three sheets. A3 橫式、雙面；第一階段 1 張紙，第二階段 3 張紙。
 
 **Worksheets 講義**: A4 portrait. A4 直式。
 
@@ -61,9 +65,28 @@ Each card is 95 × 54 mm. 每張卡 95 × 54 mm。
 
 ## Practice timer 練習計時
 
-We recommend [csTimer](https://cstimer.net/), a free online cube timer. It gives you a scramble, times your solve and keeps your results.
+We recommend [csTimer](https://cstimer.net/), a free online cube timer for computers, phones and tablets.
 
-推薦大家用 [csTimer](https://cstimer.net/)：免費的線上魔術方塊計時器，會出打亂步驟、幫你計時，也會記錄成績。
+推薦大家用 [csTimer](https://cstimer.net/)：免費的線上魔術方塊計時器，電腦、手機、平板都能用。
+
+**Time a solve 計時**
+
+1. Follow the scramble at the top of the page to mix the cube. 照畫面最上面的打亂步驟，把方塊轉亂。
+2. Hold the space bar (or touch and hold the screen) until the numbers turn green, then let go to start. 按住空白鍵（手機、平板按住螢幕），數字變綠色再放開，就開始計時。
+3. Press any key (or tap the screen) to stop. 轉好了按任意鍵（或點一下螢幕）就停。
+
+The scramble also uses `B` (back) and `D` (bottom). Stage 1 does not teach these two, so ask a grown-up to help at first. 打亂步驟會用到 `B`（後面）和 `D`（底層），第一階段沒有教，剛開始可以請大人幫忙轉亂。
+
+**Practice only OLL or PLL 只練 OLL 或 PLL**
+
+1. Start with a solved cube, yellow on top. 先拿還原好的方塊，黃色朝上。
+2. In the two boxes at the top, choose `3x3x3 CFOP`, then `OLL` or `PLL`. 在最上面的兩個選單選 `3x3x3 CFOP`，再選 `OLL` 或 `PLL`。
+3. Follow the scramble. Only the top layer changes, so you can practice the formulas right away. 照步驟轉完，只有頂層會亂，可以直接練公式。
+
+**See your progress 看進步**
+
+- Your times are listed on the left. `ao5` is the average of your last 5 solves and `ao12` of your last 12, without the fastest and the slowest. 左邊會列出每次的成績；`ao5` 是最近 5 次的平均，`ao12` 是最近 12 次的平均（都會去掉最快和最慢的一次）。
+- Your times are saved in the browser you use. Use Export to keep a backup. 成績存在你用的瀏覽器裡，想備份可以按「匯出」。
 
 ## Chinese move words 中文口訣
 

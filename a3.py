@@ -1,4 +1,4 @@
-"""A3 桌墊：攤在桌上直接看公式，不放教學文字（教學在 A4 講義）。正面第一階段，背面影片公式。
+"""A3 桌墊：攤在桌上直接看公式，不放教學文字（教學在 A4 講義）。第一階段正面＋背面影片公式；第二階段照步驟分三張。
 用法：python a3.py [檔名關鍵字]。公式、圖、驗算都沿用 build.py。"""
 import re
 import sys
@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import build as b
 import verify
 from cube import case
-from data import CORNER, CROSS, EDGE, F2L, PCORNER, PEDGE, V_DRILL, V_F2L, V_OLL, V_PLL
+from data import CORNER, CROSS, EDGE, F2L, OLL, PCORNER, PEDGE, PLL, V_DRILL, V_F2L, V_OLL, V_PLL
 from zy import ZY_CSS, zy
 
 D = b.DECK
@@ -106,8 +106,39 @@ def video():
                "b = another way", "有 b＝另一種轉法，先照圖擺好") + FIT
 
 
+# 標題太長就縮字，不可切掉
+BAR_FIT = """<script>document.querySelectorAll('.bar').forEach(e=>{let s=parseFloat(getComputedStyle(e).fontSize);const w=()=>[...e.children].reduce((k,c)=>k+c.getBoundingClientRect().width,0);while(s>8&&w()>e.clientWidth-20){s-=.4;e.style.fontSize=s+'px'}});</script>"""
+
+
+def pro(cells_algs):
+    """這幾條公式用到的進階代號。"""
+    used = set(re.sub(r"[()]", " ", " ".join(cells_algs)).split())
+    return [m for m in b.PRO_MOVES if m[0] in used]
+
+
+def stage2():
+    """第二階段，照步驟分三張：十字＋F2L；OLL 1–42；OLL 43–57 背面 PLL，都是雙面。"""
+    f2 = [cell(D["C"], c[0], c[2], c[1], b.pic_cross(c[3]), c[3], 24, 30) for c in CROSS]
+    f2 += [cell(D["F"], no, e, z, b.pic_f2l(a), a, 20, 27) for no, e, z, a, _, _ in map(b.f2l_text, F2L)]
+    name = lambda n, q: (short(b.same_oll(n)[0]), b.same_oll(n)[1].split("(")[0].strip()) if n in b.NICK else (b.SHAPE_EN[q], q)
+    ol = [cell(D["O"], str(n), *name(n, q), b.pic_top(case(a), "oll"), a, 20, 30) for n, q, a in OLL]
+    pl = [cell(D["P"], n, f"{n} Perm", z, b.pic_top(verify.best_auf(a)[0], "pll"), a, 19, 31) for n, z, _, a, _, _ in PLL]
+    if (len(f2), len(ol), len(pl)) != (45, 57, 21):
+        sys.exit("第二階段公式數量不對")
+    ms = lambda algs: moves(pro(algs))
+    return (mat(D["F"], "STAGE 2", "Cross + F2L (F1–F17)", "先做白色十字 → 再填滿前兩層", ms([c[3] for c in CROSS] + [f[4] for f in F2L]) + grid(7, 3, f2[:21], 1, "six"),
+                "Yellow on top, blue in front", "黃色朝上、藍色朝自己")
+            + mat(D["F"], "STAGE 2", "F2L (F18–F41)", "前兩層", grid(6, 4, f2[21:], 1, "six"), "Yellow on top, blue in front", "黃色朝上、藍色朝自己")
+            + mat(D["O"], "STAGE 2", "OLL (1–21)", "把頂面變成全黃", ms([o[2] for o in OLL]) + grid(7, 3, ol[:21], 1, "six nofront"))
+            + mat(D["O"], "STAGE 2", "OLL (22–42)", "把頂面變成全黃", grid(7, 3, ol[21:42], 1, "six nofront"))
+            + mat(D["O"], "STAGE 2", "OLL (43–57)", "把頂面變成全黃", grid(5, 3, ol[42:], 1, "six nofront"))
+            + mat(D["P"], "STAGE 2", "PLL (21)", "排好頂層，完成！", ms([p[3] for p in PLL]) + grid(7, 3, pl, 1, "six nofront")) + BAR_FIT + FIT)
+
+
 if __name__ == "__main__":
     b.check_all()
+    if "第二階段" in " ".join(sys.argv[1:]) or len(sys.argv) < 2:
+        b.to_pdf("第二階段_A3桌墊", stage2(), CSS)
     want = sys.argv[1] if len(sys.argv) > 1 else ""
     both = stage1() + video()
     jobs = [("第一階段_A3桌墊", both), ("第一階段_A3桌墊_注音版", zy(re.sub(r"<span>[^<]+<small>([^<]+)</small></span>", r"<span>\1</span>", both)))]   # 注音版標題只留中文
