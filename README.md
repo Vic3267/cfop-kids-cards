@@ -15,7 +15,7 @@ Start with stage 1.
 這張表的檔案都是繁體中文＋英文。<br>
 All files in this table are in Traditional Chinese and English.
 
-| | 用途<br>What it is for | 第一階段（無注音）<br>Stage 1, no zhuyin | 第一階段（有注音）<br>Stage 1, with zhuyin | 第二階段（無注音）<br>Stage 2, no zhuyin |
+| | 用途<br>What it is for | 第一階段<br>（無注音）<br>Stage 1,<br>no zhuyin | 第一階段<br>（有注音）<br>Stage 1,<br>with zhuyin | 第二階段<br>（無注音）<br>Stage 2,<br>no zhuyin |
 |:--|:--|:--|:--|:--|
 | **A3 桌墊**<br>Desk mat | 放桌上，直接看公式<br>Keep it on the desk and read the formulas | [PDF](第一階段_A3桌墊.pdf) | [PDF](第一階段_A3桌墊_注音版.pdf) | [PDF](第二階段_A3桌墊.pdf)<br>3 張紙<br>3 sheets |
 | **A4 講義**<br>Worksheet | 一步一步學<br>Learn step by step | [PDF](第一階段_講義_兩段式OLL與PLL.pdf) | [PDF](第一階段_講義_注音版.pdf) | [PDF](第二階段_講義_完整CFOP.pdf) |
@@ -129,6 +129,9 @@ python a3.py
 python zy.py
 python lang.py
 ```
+
+請 AI 幫忙改之前，先讓它讀 [AGENTS.md](AGENTS.md)。<br>
+Using an AI assistant? Have it read [AGENTS.md](AGENTS.md) first.
 
 產檔前會先用程式模擬方塊，驗算每一條公式。<br>
 Every algorithm is checked on a simulated cube before the PDFs are written.

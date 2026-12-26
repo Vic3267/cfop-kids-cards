@@ -583,6 +583,7 @@ h2{font-size:15pt;margin-top:5mm;line-height:1.2}h2 small{font-size:11pt;color:#
 .c3 .pic{width:18mm;height:18mm}.c3 .bd{gap:.5mm;padding-top:.6mm}.c3 .alg .g{padding:0 .7mm;margin:.2mm 0;border-radius:1mm}
 .c3 .zh,.six .zh{border-top:.2mm dashed #C3CAD6;margin-top:.5mm;padding-top:.5mm}
 .six{gap:1.5mm;margin-top:2.5mm}.six .box{padding:1.2mm}.six .bar{font-size:10.5pt;line-height:5.6mm}.six .pic{width:26mm;height:26mm}.six .h{font-size:8.5pt}.six .bd{padding-top:.8mm}
+.six svg{overflow:visible}.six text[y='101.5']{font-size:11px}
 .roomy .pic{width:31mm;height:31mm}.roomy .h{font-size:10pt}.roomy .bar{font-size:12pt;line-height:6.4mm}
 .tt{gap:2mm;margin-top:3mm}.tt .box{padding:1.5mm 2mm}.tt .bar{line-height:6.6mm}.tt .bd{padding-top:.8mm}.tt .zn{margin-top:.7mm;padding-top:.7mm}.tt .tip{font-size:11.5pt;padding:2mm 4mm}
 .cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1mm;width:100%;text-align:center}

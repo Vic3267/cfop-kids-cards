@@ -187,7 +187,7 @@ def word(lg, z):
     half = z[:len(z) // 2]
     if half in W and half * 2 == z:
         w = W[half][lg]
-        return (w * 2 if lg == "ja" and len(w) == 1 else w + ("×2" if lg == "ja" else " ×2")) + star
+        return (w + star) * 2 if lg == "ja" and len(w) == 1 else w + ("×2" if lg == "ja" else " ×2") + star   # 上*上*：兩個字都要有星號
     return None
 
 
@@ -295,7 +295,7 @@ def css(lg):
                 f".moves b+b{{display:block;margin:0!important;font-size:{12 if lg == 'ja' else 10.5}pt!important}}"
                 f".mv b+b{{font-size:{15 if lg == 'ja' else 12}pt!important;white-space:normal!important}}"
                 f".mv .lt b:has(.w){{font-family:{f}!important;font-size:{17 if lg == 'ja' else 13.5}pt!important;white-space:normal!important}}"
-                ".back .alg.zh .g{white-space:normal}.back .list b{font-size:1em}"
+                ".back .alg.zh .g{white-space:normal}.back .alg.zh i{white-space:nowrap}.back .list b{font-size:1em}"
                 ".back .steps div{white-space:normal;font-size:8.5pt;line-height:1.1}")
 
 
@@ -330,7 +330,7 @@ document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{for(let s=9.5;s>=8
 
 def check():
     """兩個動作不可以同一個字；譯文裡的編號、數字要和中文一樣。"""
-    bad = []
+    bad = [] if word("ja", "上*上*") == "上*上*" else ["ja 兩層轉兩次，每個字都要有星號"]
     for lg in COLS:
         ws = [W[z][lg] for z in W]
         bad += [f"{lg} 口訣重複：{x}" for x in set(ws) if ws.count(x) > 1]
