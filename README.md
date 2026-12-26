@@ -26,15 +26,15 @@ The desk mat has stage 1 on the front. The back has the cross, basic F2L and oth
 
 Each PDF has English plus one language. 每份都是英文加一種語言。
 
-| Language 語言 | Desk mat 桌墊 (A3) | Stage 1 worksheet 第一階段講義 (A4) |
-|:--|:--|:--|
-| 简体中文 Simplified Chinese | [PDF](翻譯版/第一階段_A3桌墊_簡中.pdf) | [PDF](翻譯版/第一階段_講義_簡中.pdf) |
-| 日本語 Japanese | [PDF](翻譯版/第一階段_A3桌墊_日文.pdf) | [PDF](翻譯版/第一階段_講義_日文.pdf) |
-| Tiếng Việt Vietnamese | [PDF](翻譯版/第一階段_A3桌墊_越南文.pdf) | [PDF](翻譯版/第一階段_講義_越南文.pdf) |
-| Bahasa Melayu Malay | [PDF](翻譯版/第一階段_A3桌墊_馬來文.pdf) | [PDF](翻譯版/第一階段_講義_馬來文.pdf) |
-| ไทย Thai | [PDF](翻譯版/第一階段_A3桌墊_泰文.pdf) | [PDF](翻譯版/第一階段_講義_泰文.pdf) |
-| Français French | [PDF](翻譯版/第一階段_A3桌墊_法文.pdf) | [PDF](翻譯版/第一階段_講義_法文.pdf) |
-| Deutsch German | [PDF](翻譯版/第一階段_A3桌墊_德文.pdf) | [PDF](翻譯版/第一階段_講義_德文.pdf) |
+| Language 語言 | Desk mat 桌墊 (A3) | Stage 1 worksheet 第一階段講義 (A4) | Stage 1 cards 第一階段公式卡 | Stage 2 worksheet 第二階段講義 (A4) | Stage 2 cards 第二階段公式卡 |
+|:--|:--|:--|:--|:--|:--|
+| 简体中文 Simplified Chinese | [PDF](翻譯版/第一階段_A3桌墊_簡中.pdf) | [PDF](翻譯版/第一階段_講義_簡中.pdf) | [PDF](翻譯版/第一階段_公式卡40張_簡中.pdf) | [PDF](翻譯版/第二階段_講義_簡中.pdf) | [PDF](翻譯版/第二階段_公式卡140張_簡中.pdf) |
+| 日本語 Japanese | [PDF](翻譯版/第一階段_A3桌墊_日文.pdf) | [PDF](翻譯版/第一階段_講義_日文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_日文.pdf) | [PDF](翻譯版/第二階段_講義_日文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_日文.pdf) |
+| Tiếng Việt Vietnamese | [PDF](翻譯版/第一階段_A3桌墊_越南文.pdf) | [PDF](翻譯版/第一階段_講義_越南文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_越南文.pdf) | [PDF](翻譯版/第二階段_講義_越南文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_越南文.pdf) |
+| Bahasa Melayu Malay | [PDF](翻譯版/第一階段_A3桌墊_馬來文.pdf) | [PDF](翻譯版/第一階段_講義_馬來文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_馬來文.pdf) | [PDF](翻譯版/第二階段_講義_馬來文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_馬來文.pdf) |
+| ไทย Thai | [PDF](翻譯版/第一階段_A3桌墊_泰文.pdf) | [PDF](翻譯版/第一階段_講義_泰文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_泰文.pdf) | [PDF](翻譯版/第二階段_講義_泰文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_泰文.pdf) |
+| Français French | [PDF](翻譯版/第一階段_A3桌墊_法文.pdf) | [PDF](翻譯版/第一階段_講義_法文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_法文.pdf) | [PDF](翻譯版/第二階段_講義_法文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_法文.pdf) |
+| Deutsch German | [PDF](翻譯版/第一階段_A3桌墊_德文.pdf) | [PDF](翻譯版/第一階段_講義_德文.pdf) | [PDF](翻譯版/第一階段_公式卡40張_德文.pdf) | [PDF](翻譯版/第二階段_講義_德文.pdf) | [PDF](翻譯版/第二階段_公式卡140張_德文.pdf) |
 
 These translations were made by AI and have not been checked by native speakers. Corrections are welcome: please open an issue.
 

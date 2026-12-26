@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import a3
 import build as b
+from lang2 import TEXT2
 
 LANGS = {"zh-Hans": "簡中", "ja": "日文", "vi": "越南文", "ms": "馬來文", "th": "泰文", "fr": "法文", "de": "德文"}
 FONT = {"zh-Hans": "'Microsoft YaHei'", "ja": "'Yu Gothic'", "th": "'Leelawadee UI'"}
@@ -160,7 +161,7 @@ def table(src):
     return out
 
 
-W, T = table(WORDS), table(TEXT)
+W, T = table(WORDS), table(TEXT.rstrip() + TEXT2)
 
 
 def hans(s):
@@ -180,7 +181,7 @@ def hans(s):
 def word(lg, z):
     """口訣。中＝拉、中中＝推推（中文以外直接唸推、拉）。查不到回傳 None。"""
     star, z = ("*" if z.endswith("*") else ""), z.rstrip("*").replace("*", "")
-    z = {"中": "拉", "中中": "推推"}.get(z, z)
+    z = {"中": "拉", "中中": "推推", "底拉拉": "底拉底拉"}.get(z, z)
     if z in W:
         return W[z][lg] + star
     half = z[:len(z) // 2]
@@ -190,27 +191,76 @@ def word(lg, z):
     return None
 
 
-def tr(lg, s, miss):
-    """一段中文（前面可能有英文、後面可能有代號括號）換成譯文。"""
-    if lg == "zh-Hans":
-        return hans(re.sub(r"\( (.+?) \)", r"(\1)", s))
+def chant(lg, s):
+    """連在一起的口訣（上左下右、上*左下右、左上右下兩次）逐字換。不是口訣回傳 None。"""
+    m = re.fullmatch(r"((?:底[推拉]|[上下左右順逆])\*?)+(兩次)?", s)
+    if not m:
+        return None
+    ws = re.findall(r"(?:底[推拉]|[上下左右順逆])\*?", s)
+    q = " ".join(W[w.rstrip("*")][lg] + ("*" if w.endswith("*") else "") for w in ws)
+    return f"({q}) ×2" if m[2] else q
+
+
+def look(lg, s):
+    """查一段譯文；整句沒有就拆開查，拆出來每一段都要查得到。查不到回傳 None。"""
+    if not re.search("[\u4e00-\u9fff]", s):
+        return s
     if s in T:
-        return T[s][lg]
+        return re.sub(r"\{([^{}]+)\}", lambda m: chant(lg, m[1]), T[s][lg])
     m = re.fullmatch(r"(.+?)( ?\([^()\u4e00-\u9fff]+\))", s)
     if m and m[1].strip() in T:
         return T[m[1].strip()][lg] + " " + m[2].strip().replace("( ", "(").replace(" )", ")")
     m = re.fullmatch(r"(.+?) ?\( ?([順逆]時針) ?\)", s)
     if m and m[1].strip() in T:
         return T[m[1].strip()][lg]                    # 英文名已寫 clockwise，不重複
+    m = re.fullmatch(r"(.+)（(.+?)）", s)              # （F27）（＝P1）（和 O8 一樣）
+    if m:
+        x, y = look(lg, m[1]), look(lg, m[2].replace("＝", "= "))
+        return x and y and f"{x} ({y})"
+    m = re.fullmatch(r"(接著做|和) (\S+)( 一樣| 同形狀)?", s)
+    if m:
+        return T[f"{m[1]} {{}}{m[3] or ''}"][lg].replace("{}", m[2])
+    for sep, join in (("<br>", "<br>"), ("　", "　"), (" · ", " · "), (" - ", " – ")):
+        if sep in s:
+            xs = [look(lg, x) if x else x for x in s.split(sep)]
+            return None if None in xs else join.join(xs)
+    m = re.fullmatch(r"(.+) (\d)", s)                 # 感情好 1
+    if m and m[1] in T:
+        return T[m[1]][lg] + " " + m[2]
     for i in range(1, len(s)):                        # 「Front 前面」這類：英文照留
         if s[i - 1] == " " and not re.search("[\u4e00-\u9fff]", s[:i]) and s[i:] in T:
             return s[:i] + ("/ " if len(s[:i]) > 8 else "") + T[s[i:]][lg]      # 整句英文和譯文中間加斜線
-    miss.append(s)
-    return s
+    if re.search(r" → |\+", s):
+        xs = [look(lg, x) for x in re.split(r" → | ?\+ ?", s)]
+        if None in xs:
+            return None
+        seps = [f" {x.strip()} " for x in re.findall(r" → | ?\+ ?", s)] + [""]
+        return "".join(x + y for x, y in zip(xs, seps))
+    if chant(lg, s):
+        return chant(lg, s)
+    if " " in s:
+        xs = [look(lg, x) for x in s.split(" ")]
+        return None if None in xs else " ".join(xs)
+    return None
+
+
+def tr(lg, s, miss):
+    """一段中文（前面可能有英文、後面可能有代號括號）換成譯文。"""
+    if lg == "zh-Hans":
+        return hans(re.sub(r"\( (.+?) \)", r"(\1)", s))
+    t = look(lg, s)
+    if t is None:
+        miss.append(s)
+        return s
+    if lg == "fr":                                    # 法文引號、冒號前的空格不可斷行
+        t = re.sub(r" (?=[»:;?!])|(?<=«) ", "\u00a0", t)
+    return t.replace("(= ", "(=\u00a0")
 
 
 def translate(lg, page):
     miss, out, in_svg = [], [], False
+    if lg != "zh-Hans":        # 老師的 M 唸英文字母；外語口訣直接唸「推」，和 M'「拉」成對
+        page = re.sub(r'<div class="alg zh">.*?</div>', lambda m: m[0].replace('<i class="cX">M</i>', '<i class="cX">推</i>'), page, flags=re.S)
     for p in re.split(r"(<script.*?</script>|<(?!br>|/?u>)[^>]+>)", page, flags=re.S):
         if p.startswith("<") and not re.match(r"<(br|u)>", p):
             in_svg = p.startswith("<svg") or (in_svg and p != "</svg>")
@@ -225,7 +275,7 @@ def translate(lg, page):
         w = None if lg == "zh-Hans" else word(lg, core)
         t = w or tr(lg, core, miss)
         lead, trail = p[:len(p) - len(p.lstrip())], p[len(p.rstrip()):]
-        out.append(lead + (t if w or in_svg else f'<span class="tl" lang="{lg}">{t}</span>') + tail + trail)
+        out.append(lead + (t if in_svg else f'<span class="w">{t}</span>' if w else f'<span class="tl" lang="{lg}">{t}</span>') + tail + trail)
     if miss:
         sys.exit(f"{lg} 沒翻到：" + "、".join(sorted(set(miss))))
     return "".join(out)
@@ -237,21 +287,43 @@ def css(lg):
     if lg == "zh-Hans":
         return s
     r = {"ja": .86}.get(lg, .78)
+    if lg == "ja":                                    # 日文照空格斷行，不把單字拆開
+        s += ".tl{word-break:keep-all;overflow-wrap:anywhere}"
     return s + (f".box .bd>svg.pic[style]{{width:{29 if lg == 'ja' else 25}mm!important;height:{29 if lg == 'ja' else 25}mm!important}}"
                 f".zh i{{font-size:{r}em}}.zh.alg .g{{word-spacing:.12em}}"
                 f".moves b+b{{display:block;margin:0!important;font-size:{12 if lg == 'ja' else 10.5}pt!important}}"
-                f".mv b+b{{font-size:{15 if lg == 'ja' else 12}pt!important;white-space:normal!important}}")
+                f".mv b+b{{font-size:{15 if lg == 'ja' else 12}pt!important;white-space:normal!important}}"
+                f".mv .lt b:has(.w){{font-family:{f}!important;font-size:{17 if lg == 'ja' else 13.5}pt!important;white-space:normal!important}}"
+                ".back .alg.zh .g{white-space:normal}.back .list b{font-size:1em}"
+                ".back .steps div{white-space:normal;font-size:8.5pt;line-height:1.1}")
 
 
 # 譯文比中文長：標題列各自縮小，公式口訣放不下就縮，整頁還是太高再把譯文縮一點
 SHRINK = """<script>
 const set=(e,k)=>e.style.setProperty('--k',k);
-document.querySelectorAll('.bar').forEach(b=>{const z=b.querySelectorAll(':scope>span'),ok=()=>z[0].getBoundingClientRect().right+6<=z[1].getBoundingClientRect().left&&z[1].getBoundingClientRect().right<=b.getBoundingClientRect().right-4;const f=parseFloat(getComputedStyle(b).fontSize),fs=k=>b.style.fontSize=f*k+'px';for(let k=1;k>=.88&&!ok();k-=.03)fs(k);for(let k=1;k>=.7&&!ok();k-=.05)set(b,k);for(let k=.85;k>=.76&&!ok();k-=.03)fs(k)});
+document.querySelectorAll('.bar').forEach(b=>{const z=b.querySelectorAll(':scope>span'),ok=()=>z[0].getBoundingClientRect().right+6<=z[1].getBoundingClientRect().left&&z[1].getBoundingClientRect().right<=b.getBoundingClientRect().right-4;const f=parseFloat(getComputedStyle(b).fontSize),fs=k=>b.style.fontSize=f*k+'px';for(let k=1;k>=.88&&!ok();k-=.03)fs(k);const cd=b.closest('.card');for(let k=1;k>=(cd?.85:.7)&&!ok();k-=.05)set(b,k);
+ if(cd&&!ok()){const t=z[1];t.style.cssText='white-space:normal;text-align:right;line-height:1.05;margin-left:3mm;min-width:0';z[0].style.flex='none';set(b,1);t.querySelectorAll('span').forEach(e=>e.style.fontSize='1em');for(let s=10.5;s>=7;s-=.5){t.style.fontSize=s+'pt';if(ok()&&t.scrollWidth<=t.clientWidth+1&&t.getBoundingClientRect().height<=b.clientHeight)break}}
+ for(let k=.85;k>=.76&&!ok();k-=.03)fs(k)});
 document.querySelectorAll('.top').forEach(t=>{for(let k=1;k>=.6&&t.scrollWidth>t.clientWidth+1;k-=.05)set(t,k)});
 document.querySelectorAll('.box .bd>.txt:not([data-fit]) .alg.zh').forEach(a=>{const T=a.closest('.txt'),ok=()=>{const r=T.getBoundingClientRect();return[...a.querySelectorAll('.g')].every(g=>{const q=g.getBoundingClientRect();return q.left>=r.left-1&&q.right<=r.right+1})};
  for(let s=parseFloat(getComputedStyle(a).fontSize);s>=9&&!ok();s-=.5)a.style.fontSize=s+'px'});
 document.querySelectorAll('.page').forEach(p=>{const ok=()=>{const P=p.getBoundingClientRect(),lim=P.top+P.height*(282/297);return[...p.querySelectorAll('.box,.tip,table,.p')].every(e=>e.getBoundingClientRect().bottom<=lim)};
  if(p.querySelector('.top'))return;for(let k=1;k>=.88&&!ok();k-=.03)set(p,k);for(let k=.98;k>=.8&&!ok();k-=.02)[...p.children].forEach(e=>{if(!e.matches('.src,.pno'))e.style.zoom=k})});
+</script>"""
+
+
+# 公式卡背面：提示太長先縮字，留空間給口訣；要在 FIT_JS 之前跑
+CARD_FIT = """<script>
+document.querySelectorAll('.back .hint').forEach(h=>{const lim=h.closest('.card').getBoundingClientRect().height*.3;for(let k=1;k>=.72&&h.getBoundingClientRect().height>lim;k-=.04)h.style.setProperty('--k',k)});
+document.querySelectorAll('.back .list').forEach(l=>{const m=l.closest('.mid');for(let s=11.5;s>=8&&m.scrollHeight>m.clientHeight;s-=.5)l.style.fontSize=s+'pt'});
+</script>"""
+# 口訣還是放不下或太小的那幾張：方塊圖縮小一點讓出寬度，再排一次
+CARD_REFIT = """<script>
+const over=m=>{const q=m.getBoundingClientRect();return m.scrollHeight>m.clientHeight+1||[...m.querySelectorAll('.g')].some(g=>{const r=g.getBoundingClientRect();return r.left<q.left-1||r.right>q.right+1})};
+document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{const i=m.closest('.card').querySelector('.body>.pic');if(i&&(over(m)||parseFloat(m.style.fontSize)<12)){i.style.width='24mm';i.style.height='26.5mm'}});
+</script>"""
+CARD_LAST = """<script>
+document.querySelectorAll('.back .mid[data-fit]').forEach(m=>{for(let s=9.5;s>=8.5&&over(m);s-=.5)m.style.fontSize=s+'pt'});
 </script>"""
 
 
@@ -262,10 +334,10 @@ def check():
         ws = [W[z][lg] for z in W]
         bad += [f"{lg} 口訣重複：{x}" for x in set(ws) if ws.count(x) > 1]
         for z, row in list(T.items()) + list(W.items()):
-            pick = lambda s: sorted(set(re.findall(r"\b[OPM]\d+\b|OLL|PLL|Part B|→|✓|&#39;", s)))
-            if pick(z) != pick(row[lg]):
+            pick = lambda s: sorted(set(re.findall(r"(?<![A-Za-z])[OPMF]\d+|OLL(?: \d+)?|PLL|Part B|2[x×]2|(?<![A-Za-z])U2|→|✓|&#39;", s)))
+            if pick(z.replace("槌兩次", "F2").replace("推兩次", "U2")) != pick(row[lg]):
                 bad.append(f"{lg} 編號不同：{z[:20]} {pick(z)} {pick(row[lg])}")
-            if lg != "ja" and re.search("[\u3040-\u30ff\u4e00-\u9fff]", row[lg]):
+            if lg != "ja" and re.search("[\u3040-\u30ff\u4e00-\u9fff]", re.sub("{[^{}]+}", "", row[lg])):
                 bad.append(f"{lg} 還有漢字：{row[lg]}")
     if bad:
         sys.exit("\n".join(bad))
@@ -276,13 +348,18 @@ if __name__ == "__main__":
     check()
     (b.HERE / "翻譯版").mkdir(exist_ok=True)
     want = sys.argv[1] if len(sys.argv) > 1 else ""
-    mat, book = a3.stage1() + a3.video(), b.build_book(1)
+    pages = [("第一階段_A3桌墊", lambda: a3.stage1() + a3.video(), a3.CSS), ("第一階段_講義", lambda: b.build_book(1), b.BOOK_CSS),
+             ("第一階段_公式卡40張", lambda: b.sheets(b.stage1_cards(), "Stage 1: 2-Look OLL + PLL"), b.CARD_CSS),
+             ("第二階段_講義", lambda: b.build_book(2), b.BOOK_CSS),
+             ("第二階段_公式卡140張", lambda: b.sheets(b.stage2_cards(), "Stage 2: CFOP"), b.CARD_CSS)]
     jobs = []
-    for lg, name in LANGS.items():
-        for kind, page, style in (("A3桌墊", mat, a3.CSS), ("講義", book, b.BOOK_CSS)):
-            n = f"翻譯版/第一階段_{kind}_{name}"
+    for kind, make, style in pages:
+        page = make()
+        for lg, name in LANGS.items():
+            n = f"翻譯版/{kind}_{name}"
             if want in (lg, "") or want in n:
-                jobs.append((n, translate(lg, page) + SHRINK, style + css(lg)))
+                t = translate(lg, page).replace(b.FIT_JS, CARD_FIT + b.FIT_JS + CARD_REFIT + b.FIT_JS + CARD_LAST)
+                jobs.append((n, t + SHRINK, style + css(lg)))
     fail = []
 
     def run(j):
