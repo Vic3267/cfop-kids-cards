@@ -28,7 +28,7 @@ PEDGE = [
     ("P3", "往左 ( 順時針 )", "3 edges, clockwise", "(R2 U R U) (R' U' R' U') (R' U R')", "整排同色的放後面", "Finished side at the back"),
     ("P4", "往右 ( 逆時針 )", "3 edges, counter-clockwise", "(R U' R) (U R U R) (U' R' U' R2)", "整排同色的放後面", "Finished side at the back"),
     ("P5", "對面互換 ( H )", "Swap opposite (H)", "(M2) (U) (M2) (U2) (M2) (U) (M2)", "邊塊是對面的顏色", "Edges show the opposite color"),
-    ("P6", "鄰居互換 ( Z )", "Swap neighbors (Z)", "(M2 U') (M2 U') (M' U2) (M2 U2 M')", "邊塊是隔壁的顏色", "Edges show the neighbor color"),
+    ("P6", "鄰居互換 ( Z )", "Swap neighbors (Z)", "(M2 U') (M2 U') (M' U2) (M2 U2 M')", "前面中間和左邊眼睛同色", "Front middle matches left eyes"),
 ]
 # 老師的分類標籤
 KIND = {"O1": "翻邊塊", "O2": "翻邊塊", "O3": "翻邊塊", "O4": "小魚類", "O5": "小魚類", "O6": "小魚類", "O7": "十字類", "O8": "十字類",
@@ -184,7 +184,7 @@ PLL = [
     ("Ub", "純換邊", "Edges only", "(R2 U R U) (R' U' R' U') (R' U R')", "整排 3 格＋三面眼睛", "3-bar + 3 eyes"),
     ("V", "對角換", "Diagonal swap", "(R' U R' U') (R D') (R' D R') (U D') (R2 U' R2) (D R2)", "2×2 方塊，沒有眼睛", "2×2 block, no eyes"),
     ("Y", "對角換", "Diagonal swap", "F (R U' R') U' (R U R') F' (R U R' U') (R' F R F')", "兩組兩格同色夾一個角", "Two 2-bars around a corner"),
-    ("Z", "純換邊", "Edges only", "(M2 U') (M2 U') (M' U2) (M2 U2 M')", "四面眼睛＋隔壁的顏色", "4 eyes, neighbor colors"),
+    ("Z", "純換邊", "Edges only", "(M2 U') (M2 U') (M' U2) (M2 U2 M')", "前面中間和左邊眼睛同色", "Front middle matches left eyes"),
 ]
 
 # ---- 老師每一式 OLL 內頁的「記憶方式」原文（* ＝老師標紅底，兩層一起轉） ----

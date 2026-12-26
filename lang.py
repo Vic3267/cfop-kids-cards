@@ -140,7 +140,7 @@ O3 就是 O1 接著做 O2，學兩個送一個。 | O3 は O1 の あとに O2�
 整排同色的放後面 | 1れつ そろった めんを うしろに | Đặt hàng cùng màu ở phía sau | Baris sama warna di belakang | วางแถวสีเดียวกันไว้ด้านหลัง | La rangée d’une seule couleur derrière | Die fertige Reihe nach hinten
 換四邊 | へり 4つ | Đổi 4 cạnh | Tukar 4 tepi | สลับ 4 ขอบ | 4 arêtes | 4 Kanten
 邊塊是對面的顏色 | へりは むかいの 色 | Cạnh có màu của mặt đối diện | Tepi ada warna sisi bertentangan | ขอบเป็นสีของฝั่งตรงข้าม | Les arêtes ont la couleur d’en face | Kanten haben die Farbe von gegenüber
-邊塊是隔壁的顏色 | へりは となりの 色 | Cạnh có màu của mặt bên cạnh | Tepi ada warna sisi jiran | ขอบเป็นสีของด้านข้างๆ | Les arêtes ont la couleur d’à côté | Kanten haben die Farbe der Nachbarseite
+前面中間和左邊眼睛同色 | まえの まん中と 左の 目が おなじ 色 | Ô giữa phía trước cùng màu với mắt bên trái | Tengah depan sama warna dengan mata kiri | ช่องกลางด้านหน้าสีเดียวกับตาด้านซ้าย | Le milieu devant a la couleur des yeux à gauche | Mitte vorne hat die Farbe der Augen links
 最後轉頂層，讓四面顏色對齊，完成！ | さいごに 上の だんを まわして、色を あわせたら できあがり！ | Cuối cùng xoay tầng trên cho khớp màu 4 mặt. Xong rồi! | Akhir sekali, pusing atas sampai 4 sisi sama warna. Siap! | สุดท้าย หมุนชั้นบนให้สีตรงกันทั้ง 4 ด้าน เสร็จแล้ว! | Pour finir, tourne le dessus jusqu’à ce que les 4 côtés soient justes. Bravo ! | Zum Schluss oben drehen, bis alle 4 Seiten passen. Geschafft!
 我的練習表：每天練一次就打一個 ✓ | れんしゅう ひょう：まいにち 1かい やったら ✓ | Bảng luyện tập: mỗi ngày tập một lần, đánh một dấu ✓ | Jadual latihan: latih sekali sehari, tandakan ✓ | ตารางฝึกของฉัน: ฝึกวันละครั้ง แล้วใส่ ✓ | Mon tableau : une fois par jour, un ✓ | Mein Übungsplan: jeden Tag einmal üben, dann ✓
 轉動代號 | まわしかた | Ký hiệu xoay | Simbol pusingan | สัญลักษณ์การหมุน | Mouvements | Drehzeichen

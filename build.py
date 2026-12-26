@@ -798,6 +798,10 @@ def check_all():
     bad += [f"用到沒教的代號 {t}：{a}" for a in every for t in tokens(a) if t[0] not in taught]
     bad += [f"口訣對不到任何公式：{a}" for a in CHANT if a not in {" ".join(tokens(x)) for x in every}]
     bad += [f"口訣和公式轉出來不同：{a}" for a, b in CHANT.items() if run(solved(), a) != run(solved(), b)]
+    for n, a in [(c[0], c[3]) for c in PEDGE if c[0] == "P6"] + [(c[0], c[3]) for c in PLL if c[0] == "Z"]:
+        s = case(a)
+        if s[((0, 1, 1), (0, 0, 1))][0] != s[((-1, 1, 1), (-1, 0, 0))][0]:
+            bad.append(f"{n} 的提示寫「前面中間和左邊眼睛同色」，和圖不同")
     if bad:
         print("驗算不過，不輸出：", *bad, sep="\n")
         sys.exit(1)
